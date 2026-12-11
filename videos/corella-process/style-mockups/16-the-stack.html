@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="assets/fonts.css"><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#16161A;color:#F2EFE6;font-family:Grotesk;position:relative}
+.noise{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 45%,#000a 100%)}
+.kick{position:absolute;left:100px;top:78px;font-family:JB;font-size:18px;letter-spacing:.18em;color:#FFD400}
+h1{position:absolute;left:100px;top:110px;margin:0;font-family:Newsreader;font-weight:400;font-size:66px;line-height:1.05;letter-spacing:-.02em;width:1500px}
+h1 em{font-style:italic;color:#F2EFE6b0}
+.card{position:absolute;top:300px;width:290px;height:300px;box-sizing:border-box;padding:22px 22px 0;background:#F2EFE6;color:#16161A;box-shadow:0 22px 44px #000b}
+.card.d{background:transparent;color:#F2EFE6;border:2px dashed #F2EFE6aa;box-shadow:none}
+.role{font-family:JB;font-size:13px;letter-spacing:.16em;color:#16161A99}
+.d .role{color:#F2EFE699}
+.name{font-family:Newsreader;font-size:44px;line-height:1.05;margin:8px 0 12px}
+.job{font-size:19px;line-height:1.35}
+.job b{font-weight:600}
+.st{position:absolute;left:22px;right:22px;bottom:18px;font-family:JB;font-size:12.5px;letter-spacing:.08em;line-height:1.5}
+.st mark{background:#FFD400;color:#16161A;padding:2px 6px}
+.st i{font-style:normal;color:#F2EFE6;border:1px solid #F2EFE6aa;padding:2px 6px}
+.tape{position:absolute;width:110px;height:30px;background:#F2EFE6aa;top:-14px;left:90px;transform:rotate(3deg)}
+.low{position:absolute;top:720px;height:150px;box-sizing:border-box;padding:18px 22px;border:2px dashed #F2EFE6aa;color:#F2EFE6}
+.low .name{font-size:32px;margin:6px 0 6px}
+.low .job{font-size:17px;color:#F2EFE6cc}
+svg.ann{position:absolute;left:0;top:0}
+.note{position:absolute;font-family:Instrument;font-style:italic;font-size:36px;color:#FF5A4E}
+.legend{position:absolute;left:100px;bottom:58px;font-family:JB;font-size:15px;letter-spacing:.1em;color:#F2EFE6cc;display:flex;gap:40px;align-items:center}
+.sw{display:inline-block;width:34px;height:20px;vertical-align:middle;margin-right:12px}
+.sw.s{background:#F2EFE6}.sw.dd{border:2px dashed #F2EFE6aa;box-sizing:border-box}
+.tag{position:absolute;right:100px;bottom:58px;font-family:JB;font-size:14px;letter-spacing:.14em;color:#F2EFE699}
+</style></head><body>
+<div class="kick">THE STACK · WHO DOES WHAT</div>
+<h1>One tool for each job. <em>No single tool runs the whole call.</em></h1>
+
+<div class="card" style="left:100px;transform:rotate(-1.2deg)"><div class="tape"></div>
+ <div class="role">PHONE LINE</div><div class="name">Twilio</div>
+ <div class="job">Takes the call from a real phone and hands it on.</div>
+ <div class="st"><mark>NUMBER READY</mark><br>NOT CONNECTED YET</div></div>
+
+<div class="card" style="left:460px;transform:rotate(.8deg)"><div class="tape"></div>
+ <div class="role">TRAFFIC CONTROL</div><div class="name">Router</div>
+ <div class="job">A Cloudflare Worker. Picks who answers: the AI, a backup AI, or a person.</div>
+ <div class="st"><mark>45 TESTS PASS</mark><br>NOT DEPLOYED</div></div>
+
+<div class="card" style="left:820px;transform:rotate(-.6deg)"><div class="tape"></div>
+ <div class="role">THE VOICE</div><div class="name">Vapi</div>
+ <div class="job"><b>Ears:</b> Deepgram Nova-3<br><b>Brain:</b> GPT-5.6 Terra<br><b>Mouth:</b> voice "Savannah"</div>
+ <div class="st"><mark>6 TEST CALLS PASSED</mark><br>RECORDED, BROWSER ONLY</div></div>
+
+<div class="card" style="left:1180px;transform:rotate(1.1deg)"><div class="tape"></div>
+ <div class="role">THE ACTIONS</div><div class="name">n8n</div>
+ <div class="job">Checks identity, looks up the account, logs the request.</div>
+ <div class="st"><mark>A2 + A3 BUILT</mark><br>MOCK DATA</div></div>
+
+<div class="card d" style="left:1540px">
+ <div class="role">THE RECORDS</div><div class="name">Postgres</div>
+ <div class="job">Call records with personal details blanked out. Links to recordings, not the audio.</div>
+ <div class="st"><i>DESIGNED</i></div></div>
+
+<div class="low" style="left:100px;width:290px"><div class="role" style="color:#F2EFE699">IF EVERYTHING FAILS</div><div class="name">A person answers</div><div class="job">Twilio's fallback. No AI needed.</div></div>
+<div class="low" style="left:820px;width:290px"><div class="role" style="color:#F2EFE699">IF VAPI FAILS</div><div class="name">Backup voice AI</div><div class="job">Second vendor, shorter script.</div></div>
+<div class="low" style="left:1180px;width:650px"><div class="role" style="color:#F2EFE699">WATCHES ALL OF IT</div><div class="name">Watchdog</div><div class="job">Checks every part each minute, makes a test call every 10. If one fails, it switches to the backup.</div></div>
+
+<svg class="ann" width="1920" height="1080">
+ <g fill="none" stroke="#F2EFE6" stroke-width="2.5" stroke-linecap="round">
+  <path d="M396 450 H452"/><path d="M442 442 l10 8 l-10 8"/>
+  <path d="M756 450 H812"/><path d="M802 442 l10 8 l-10 8"/>
+  <path d="M1116 450 H1172"/><path d="M1162 442 l10 8 l-10 8"/>
+  <path d="M1476 450 H1532"/><path d="M1522 442 l10 8 l-10 8"/>
+ </g>
+ <g fill="none" stroke="#F2EFE6aa" stroke-width="2" stroke-dasharray="6 7" stroke-linecap="round">
+  <path d="M245 606 V712"/><path d="M965 606 V712"/>
+ </g>
+ <g fill="none" stroke="#FF5A4E" stroke-width="3" stroke-dasharray="10 9" stroke-linecap="round">
+  <ellipse cx="965" cy="452" rx="190" ry="178" transform="rotate(-4 965 452)"/>
+  <path d="M1080 268 C 1060 250, 1040 248, 1010 262"/><path d="M1024 252 l-16 10 l14 12" stroke-dasharray="0"/>
+ </g>
+</svg>
+<div class="note" style="left:1090px;top:236px">the conversation happens here</div>
+
+<div class="legend"><span><span class="sw s"></span>BUILT OR TESTED</span><span><span class="sw dd"></span>DESIGNED, NOT BUILT</span></div>
+<div class="tag">NAME CHANGED · MOCK DATA · VOICE: ELEVENLABS</div>
+<div class="noise"></div><div class="vig"></div>
+</body></html>

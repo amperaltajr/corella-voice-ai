@@ -1,0 +1,158 @@
+[
+  {
+    "id": "w0",
+    "text": "The",
+    "start": 0,
+    "end": 0.16
+  },
+  {
+    "id": "w1",
+    "text": "lookup",
+    "start": 0.16,
+    "end": 0.56
+  },
+  {
+    "id": "w2",
+    "text": "checks",
+    "start": 0.64,
+    "end": 0.96
+  },
+  {
+    "id": "w3",
+    "text": "the",
+    "start": 0.96,
+    "end": 1.04
+  },
+  {
+    "id": "w4",
+    "text": "account",
+    "start": 1.04,
+    "end": 1.44
+  },
+  {
+    "id": "w5",
+    "text": "number,",
+    "start": 1.44,
+    "end": 1.92
+  },
+  {
+    "id": "w6",
+    "text": "the",
+    "start": 1.92,
+    "end": 2.16
+  },
+  {
+    "id": "w7",
+    "text": "postcode,",
+    "start": 2.16,
+    "end": 2.96
+  },
+  {
+    "id": "w8",
+    "text": "and",
+    "start": 2.96,
+    "end": 3.2
+  },
+  {
+    "id": "w9",
+    "text": "the",
+    "start": 3.2,
+    "end": 3.36
+  },
+  {
+    "id": "w10",
+    "text": "date",
+    "start": 3.36,
+    "end": 3.68
+  },
+  {
+    "id": "w11",
+    "text": "of",
+    "start": 3.68,
+    "end": 3.84
+  },
+  {
+    "id": "w12",
+    "text": "birth.",
+    "start": 3.84,
+    "end": 4.64
+  },
+  {
+    "id": "w13",
+    "text": "Three",
+    "start": 4.64,
+    "end": 5.12
+  },
+  {
+    "id": "w14",
+    "text": "wrong",
+    "start": 5.12,
+    "end": 5.44
+  },
+  {
+    "id": "w15",
+    "text": "tries",
+    "start": 5.6,
+    "end": 6.16
+  },
+  {
+    "id": "w16",
+    "text": "lock",
+    "start": 6.16,
+    "end": 6.64
+  },
+  {
+    "id": "w17",
+    "text": "the",
+    "start": 6.64,
+    "end": 6.88
+  },
+  {
+    "id": "w18",
+    "text": "call.",
+    "start": 6.88,
+    "end": 7.6
+  },
+  {
+    "id": "w19",
+    "text": "Five",
+    "start": 7.6,
+    "end": 8.08
+  },
+  {
+    "id": "w20",
+    "text": "in",
+    "start": 8.08,
+    "end": 8.32
+  },
+  {
+    "id": "w21",
+    "text": "a",
+    "start": 8.32,
+    "end": 8.48
+  },
+  {
+    "id": "w22",
+    "text": "day",
+    "start": 8.48,
+    "end": 8.88
+  },
+  {
+    "id": "w23",
+    "text": "lock",
+    "start": 8.88,
+    "end": 9.28
+  },
+  {
+    "id": "w24",
+    "text": "the",
+    "start": 9.28,
+    "end": 9.44
+  },
+  {
+    "id": "w25",
+    "text": "account.",
+    "start": 9.44,
+    "end": 9.92
+  }
+]

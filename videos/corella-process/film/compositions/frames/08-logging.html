@@ -1,0 +1,46 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f08-shot img { width: 1400px; }
+    #f08-shot .tape { left: 640px; }
+    #f08-marks { position: absolute; left: 150px; top: 215px; }
+    .f08-req { width: 360px; top: 730px; }
+    .f08-ref { top: 862px; font-size: 26px; }
+  </style>
+  <div id="root" data-composition-id="f08" data-width="1920" data-height="1080" data-duration="10.1">
+    <div id="f08-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f08-kick">A3 · CREATE CASE · N8N</div>
+      <div class="shot" id="f08-shot" style="left:150px;top:215px"><i class="tape"></i><img src="assets/shots/a3-save-once.png" alt=""><span class="src">N8N · A3 CREATE CASE · SAVE ONCE</span></div>
+      <svg id="f08-marks" class="pen" width="1430" height="460" viewBox="0 0 1430 460">
+        <rect id="f08-b1" x="160" y="68" width="680" height="330" rx="8" stroke="#FF5A4E" stroke-width="4" stroke-dasharray="12 9"/>
+      </svg>
+      <div class="hand" id="f08-n1" style="left:1610px;top:300px">saved first</div>
+      <div class="box f08-req" id="f08-r1" style="left:150px"><small>REQUEST · THIS CALL</small>Billing query</div>
+      <div class="box f08-req" id="f08-r2" style="left:560px"><small>SAME REQUEST · AGAIN</small>Billing query</div>
+      <div class="stamp f08-ref" id="f08-s1" style="left:150px">CE-2612100006</div>
+      <div class="stamp f08-ref" id="f08-s2" style="left:560px">CE-2612100006</div>
+      <div class="hand" id="f08-n2" style="left:1010px;top:860px">one reference, not two</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "saved" 1.30 · "before anything else" 1.78 · "one reference per call" 3.38 · "Send" 5.30 · "twice" 6.58 · "same reference" 7.86 · "back" 8.66
+      const tl = gsap.timeline({ paused: true });
+      const lay = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -40, rotation: r0 }, { opacity: 1, y: 0, rotation: r1, duration: 0.45, ease: "power3.out" }, t);
+      const hit = (s, t, r) => tl.fromTo(s, { opacity: 0, scale: 1.5, rotation: r + 4 }, { opacity: 1, scale: 1, rotation: r, duration: 0.2, ease: "power3.in" }, t);
+      const note = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, t);
+      tl.fromTo("#f08-stage", { scale: 1 }, { scale: 1.035, duration: 10.1, ease: "none" }, 0);
+      tl.fromTo("#f08-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0.05);
+      lay("#f08-shot", 0.3, 2, -0.7);
+      tl.fromTo("#f08-b1", { opacity: 0, scale: 1.06, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, 1.25);
+      note("#f08-n1", 1.75);
+      lay("#f08-r1", 5.2, 3, -1);
+      lay("#f08-r2", 6.45, -3, 0.9);
+      hit("#f08-s1", 7.85, -3);
+      hit("#f08-s2", 8.05, 2);
+      note("#f08-n2", 8.6);
+      window.__timelines["f08"] = tl;
+    })();
+  </script>
+</template>

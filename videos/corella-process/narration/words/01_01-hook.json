@@ -1,0 +1,86 @@
+[
+  {
+    "id": "w0",
+    "text": "Most",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "voice",
+    "start": 0.32,
+    "end": 0.64
+  },
+  {
+    "id": "w2",
+    "text": "AI",
+    "start": 0.8,
+    "end": 1.2
+  },
+  {
+    "id": "w3",
+    "text": "demos",
+    "start": 1.2,
+    "end": 1.76
+  },
+  {
+    "id": "w4",
+    "text": "show",
+    "start": 1.76,
+    "end": 2.08
+  },
+  {
+    "id": "w5",
+    "text": "the",
+    "start": 2.08,
+    "end": 2.24
+  },
+  {
+    "id": "w6",
+    "text": "easy",
+    "start": 2.24,
+    "end": 2.8
+  },
+  {
+    "id": "w7",
+    "text": "call.",
+    "start": 2.8,
+    "end": 4.48
+  },
+  {
+    "id": "w8",
+    "text": "I",
+    "start": 4.48,
+    "end": 4.8
+  },
+  {
+    "id": "w9",
+    "text": "started",
+    "start": 4.8,
+    "end": 5.2
+  },
+  {
+    "id": "w10",
+    "text": "with",
+    "start": 5.2,
+    "end": 5.36
+  },
+  {
+    "id": "w11",
+    "text": "the",
+    "start": 5.36,
+    "end": 5.52
+  },
+  {
+    "id": "w12",
+    "text": "hard",
+    "start": 5.52,
+    "end": 5.76
+  },
+  {
+    "id": "w13",
+    "text": "ones.",
+    "start": 5.76,
+    "end": 6.16
+  }
+]

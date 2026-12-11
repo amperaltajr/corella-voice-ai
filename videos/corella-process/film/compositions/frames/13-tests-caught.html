@@ -1,0 +1,41 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f13-a { left: 150px; top: 250px; font-size: 56px; }
+    #f13-b { left: 260px; top: 480px; font-size: 56px; }
+    .f13-st { font-size: 26px; }
+    .f13-bug { font-family: 'JB'; font-size: .36em; letter-spacing: .14em; color: #FF5A4E; vertical-align: .4em; margin-right: 18px; }
+  </style>
+  <div id="root" data-composition-id="f13" data-width="1920" data-height="1080" data-duration="11.2">
+    <div id="f13-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f13-kick">WHAT THE TESTS CAUGHT</div>
+      <div class="strip" id="f13-a"><span class="f13-bug">BUG</span>Read family violence as <span class="struck">a house move<i class="strike" id="f13-x"></i></span></div>
+      <div class="strip" id="f13-b"><span class="f13-bug">BUG</span>Repeated itself</div>
+      <div class="stamp f13-st" id="f13-f1" style="left:1340px;top:262px">FIXED</div>
+      <div class="stamp ink f13-st" id="f13-t1" style="left:1340px;top:350px">RE-TESTED</div>
+      <div class="stamp f13-st" id="f13-f2" style="left:820px;top:492px">FIXED</div>
+      <div class="stamp ink f13-st" id="f13-t2" style="left:820px;top:580px">RE-TESTED</div>
+      <div class="hand" id="f13-note" style="left:300px;top:760px">caught in testing, before any real caller</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "tests caught problems" 0.74 · "It once treated" 3.14 · "family violence" 4.02 · "house move" 5.22 · "repeated itself" 6.50 · "fixed" 8.66 · "tested again" 9.54
+      const tl = gsap.timeline({ paused: true });
+      const lay = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -40, rotation: r0 }, { opacity: 1, y: 0, rotation: r1, duration: 0.45, ease: "power3.out" }, t);
+      const hit = (s, t, r) => tl.fromTo(s, { opacity: 0, scale: 1.5, rotation: r + 4 }, { opacity: 1, scale: 1, rotation: r, duration: 0.2, ease: "power3.in" }, t);
+      tl.fromTo("#f13-stage", { scale: 1 }, { scale: 1.035, duration: 11.2, ease: "none" }, 0);
+      tl.fromTo("#f13-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0.6);
+      tl.fromTo("#f13-note", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 1.5);
+      lay("#f13-a", 3.0, 2, -0.8);
+      tl.fromTo("#f13-x", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "power2.inOut" }, 5.75);
+      lay("#f13-b", 6.3, -2, 0.9);
+      hit("#f13-f1", 8.6, -5);
+      hit("#f13-f2", 8.8, 4);
+      hit("#f13-t1", 9.5, -2);
+      hit("#f13-t2", 9.7, 2);
+      window.__timelines["f13"] = tl;
+    })();
+  </script>
+</template>

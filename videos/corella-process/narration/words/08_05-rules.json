@@ -1,0 +1,80 @@
+[
+  {
+    "id": "w0",
+    "text": "Two",
+    "start": 0,
+    "end": 0.4
+  },
+  {
+    "id": "w1",
+    "text": "rules",
+    "start": 0.4,
+    "end": 0.88
+  },
+  {
+    "id": "w2",
+    "text": "The",
+    "start": 1.12,
+    "end": 1.36
+  },
+  {
+    "id": "w3",
+    "text": "AI",
+    "start": 1.36,
+    "end": 2
+  },
+  {
+    "id": "w4",
+    "text": "never",
+    "start": 2,
+    "end": 2.4
+  },
+  {
+    "id": "w5",
+    "text": "guesses,",
+    "start": 2.4,
+    "end": 3.2
+  },
+  {
+    "id": "w6",
+    "text": "and",
+    "start": 3.2,
+    "end": 3.44
+  },
+  {
+    "id": "w7",
+    "text": "when",
+    "start": 3.44,
+    "end": 3.68
+  },
+  {
+    "id": "w8",
+    "text": "in",
+    "start": 3.68,
+    "end": 3.84
+  },
+  {
+    "id": "w9",
+    "text": "doubt,",
+    "start": 3.84,
+    "end": 4.24
+  },
+  {
+    "id": "w10",
+    "text": "it",
+    "start": 4.24,
+    "end": 4.48
+  },
+  {
+    "id": "w11",
+    "text": "hands",
+    "start": 4.48,
+    "end": 4.88
+  },
+  {
+    "id": "w12",
+    "text": "over.",
+    "start": 4.88,
+    "end": 5.12
+  }
+]

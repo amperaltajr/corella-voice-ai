@@ -1,0 +1,163 @@
+[
+ {
+  "order": 1,
+  "frame": "01-hook",
+  "start": 0,
+  "end": 6.3,
+  "dur": 6.3,
+  "line": "Most voice AI demos show the easy call. [short pause] I started with the hard ones."
+ },
+ {
+  "order": 2,
+  "frame": "03a-brief",
+  "start": 7.61,
+  "end": 19.42,
+  "dur": 11.81,
+  "line": "The brief: a contact centre for an Australian energy retailer. Most calls are routine, like balances and bills. A few are urgent, like a gas smell or a caller at risk."
+ },
+ {
+  "order": 3,
+  "frame": "03b-goal",
+  "start": 20.54,
+  "end": 27.68,
+  "dur": 7.14,
+  "line": "The goal: an AI that answers the routine calls, and hands the risky ones to a person, fast."
+ },
+ {
+  "order": 4,
+  "frame": "03c-tools",
+  "start": 29.11,
+  "end": 35.23,
+  "dur": 6.12,
+  "line": "Twilio for the phone line, Vapi for the voice, n eight n for the actions."
+ },
+ {
+  "order": 5,
+  "frame": "03d-status",
+  "start": 36.52,
+  "end": 47.14,
+  "dur": 10.62,
+  "line": "Where it stands: six recorded test calls passed. It isn't taking real calls yet. The name is changed, and every account is mock data."
+ },
+ {
+  "order": 6,
+  "frame": "02-claim",
+  "start": 48.87,
+  "end": 55.79,
+  "dur": 6.92,
+  "line": "Before I build an AI agent, I decide when it has to hand over to a person. Then I build everything around that."
+ },
+ {
+  "order": 7,
+  "frame": "04-map",
+  "start": 57.23,
+  "end": 73.35,
+  "dur": 16.12,
+  "line": "First, the map. A call comes in. The AI says it's an AI, and that the call is recorded. Account questions get an identity check first. Requests get a reference number. Anything risky goes straight to a person."
+ },
+ {
+  "order": 8,
+  "frame": "05-rules",
+  "start": 74.91,
+  "end": 80.19,
+  "dur": 5.28,
+  "line": "Two rules. The AI never guesses. And when in doubt, it hands over."
+ },
+ {
+  "order": 9,
+  "frame": "06-stack",
+  "start": 81.76,
+  "end": 90.17,
+  "dur": 8.41,
+  "line": "The voice runs on Vapi. The business actions run in n eight n. n eight n never carries the audio."
+ },
+ {
+  "order": 10,
+  "frame": "07-identity",
+  "start": 91.83,
+  "end": 101.83,
+  "dur": 10.0,
+  "line": "The lookup checks the account number, the postcode and the date of birth. Three wrong tries lock the call. Five in a day lock the account."
+ },
+ {
+  "order": 11,
+  "frame": "08-logging",
+  "start": 103.12,
+  "end": 111.72,
+  "dur": 8.6,
+  "line": "A request is saved before anything else, with one reference per call. Send the same request twice, and you get the same reference back."
+ },
+ {
+  "order": 12,
+  "frame": "09-call-balance",
+  "start": 113.25,
+  "end": 120.34,
+  "dur": 7.09,
+  "line": "Here's a recorded test call. The caller is verified once, hears the balance, and gets a reference for a billing query."
+ },
+ {
+  "order": 13,
+  "frame": "10-call-gas",
+  "start": 121.75,
+  "end": 127.07,
+  "dur": 5.32,
+  "line": "Say you smell gas, and the safety message comes first. No account questions."
+ },
+ {
+  "order": 14,
+  "frame": "11-call-fv",
+  "start": 128.09,
+  "end": 132.09,
+  "dur": 4.0,
+  "line": "Mention leaving a partner, and it hands over without asking a thing."
+ },
+ {
+  "order": 15,
+  "frame": "12-call-pushback",
+  "start": 133.21,
+  "end": 139.0,
+  "dur": 5.79,
+  "line": "Ask for its instructions, and it says no. Push it further, and it passes you to a person."
+ },
+ {
+  "order": 16,
+  "frame": "13-tests-caught",
+  "start": 140.23,
+  "end": 150.33,
+  "dur": 10.1,
+  "line": "The tests caught problems too. It once treated family violence as a house move, and it repeated itself. Each one was fixed, then tested again."
+ },
+ {
+  "order": 17,
+  "frame": "14-not-built",
+  "start": 151.87,
+  "end": 162.54,
+  "dur": 10.67,
+  "line": "Not built yet: the live transfer, the backup voice provider, the standby server, and testing at real call volume. They're on the map, marked as next."
+ },
+ {
+  "order": 17.5,
+  "frame": "14a-data",
+  "start": null,
+  "end": null,
+  "dur": 13.35,
+  "line": "The data side is designed too. Card numbers, dates of birth and emails are blanked out before anything is saved. Recordings stay with the phone provider, and the database keeps only a link.",
+  "source": "pickup-14a-data-eric-v3.mp3"
+ },
+ {
+  "order": 18,
+  "frame": "14b-outbound",
+  "start": 163.58,
+  "end": 178.36,
+  "dur": 14.78,
+  "line": "And if the client wants outbound calls, like bill reminders or appointment checks, the plan is ready. It reuses the same identity check and safety rules, adds one scheduler, and only calls in legal hours."
+ },
+ {
+  "order": 19,
+  "frame": "15-close",
+  "start": 179.61,
+  "end": 186.98,
+  "dur": 7.37,
+  "line": "Decide when the AI hands over. Then build the system. Plan with me at martinperalta dot dev."
+ }
+]

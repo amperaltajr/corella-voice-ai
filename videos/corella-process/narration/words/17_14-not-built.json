@@ -1,0 +1,158 @@
+[
+  {
+    "id": "w0",
+    "text": "Not",
+    "start": 0.08,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "built",
+    "start": 0.32,
+    "end": 0.64
+  },
+  {
+    "id": "w2",
+    "text": "yet.",
+    "start": 0.64,
+    "end": 1.04
+  },
+  {
+    "id": "w3",
+    "text": "The",
+    "start": 1.28,
+    "end": 1.44
+  },
+  {
+    "id": "w4",
+    "text": "live",
+    "start": 1.44,
+    "end": 1.84
+  },
+  {
+    "id": "w5",
+    "text": "transfer,",
+    "start": 1.84,
+    "end": 2.56
+  },
+  {
+    "id": "w6",
+    "text": "the",
+    "start": 2.56,
+    "end": 2.72
+  },
+  {
+    "id": "w7",
+    "text": "backup",
+    "start": 2.72,
+    "end": 3.28
+  },
+  {
+    "id": "w8",
+    "text": "voice",
+    "start": 3.28,
+    "end": 3.6
+  },
+  {
+    "id": "w9",
+    "text": "provider,",
+    "start": 3.6,
+    "end": 4.24
+  },
+  {
+    "id": "w10",
+    "text": "the",
+    "start": 4.24,
+    "end": 4.4
+  },
+  {
+    "id": "w11",
+    "text": "standby",
+    "start": 4.4,
+    "end": 4.96
+  },
+  {
+    "id": "w12",
+    "text": "server,",
+    "start": 5.04,
+    "end": 5.6
+  },
+  {
+    "id": "w13",
+    "text": "and",
+    "start": 5.6,
+    "end": 5.84
+  },
+  {
+    "id": "w14",
+    "text": "testing",
+    "start": 5.84,
+    "end": 6.32
+  },
+  {
+    "id": "w15",
+    "text": "at",
+    "start": 6.32,
+    "end": 6.56
+  },
+  {
+    "id": "w16",
+    "text": "real",
+    "start": 6.56,
+    "end": 6.72
+  },
+  {
+    "id": "w17",
+    "text": "call",
+    "start": 6.8,
+    "end": 7.2
+  },
+  {
+    "id": "w18",
+    "text": "volume.",
+    "start": 7.2,
+    "end": 7.84
+  },
+  {
+    "id": "w19",
+    "text": "They're",
+    "start": 8,
+    "end": 8.4
+  },
+  {
+    "id": "w20",
+    "text": "on",
+    "start": 8.4,
+    "end": 8.56
+  },
+  {
+    "id": "w21",
+    "text": "the",
+    "start": 8.56,
+    "end": 8.72
+  },
+  {
+    "id": "w22",
+    "text": "map,",
+    "start": 8.72,
+    "end": 9.28
+  },
+  {
+    "id": "w23",
+    "text": "marked",
+    "start": 9.28,
+    "end": 9.76
+  },
+  {
+    "id": "w24",
+    "text": "as",
+    "start": 9.76,
+    "end": 10
+  },
+  {
+    "id": "w25",
+    "text": "next.",
+    "start": 10,
+    "end": 10.48
+  }
+]

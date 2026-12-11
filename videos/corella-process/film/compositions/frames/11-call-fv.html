@@ -1,0 +1,62 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f11-kick { color: #F2EFE6cc; }
+    #f11-a { left: 150px; top: 260px; font-size: 66px; }
+    #f11-b { left: 230px; top: 450px; font-size: 66px; }
+  </style>
+  <div id="root" data-composition-id="f11" data-width="1920" data-height="1080" data-duration="18.3" data-clip-at="4.9">
+    <div id="f11-stage" class="stage" data-layout-allow-overflow>
+      <!-- a quiet frame on purpose: no highlighter, no red pen, no stamps -->
+      <div class="kick" id="f11-kick">CLIP 3 · HANDED OVER · RECORDED TEST CALL</div>
+      <div id="f11-pre">
+        <div class="strip" id="f11-a">Mentions leaving a partner.</div>
+        <div class="strip" id="f11-b">No questions. Straight to a person.</div>
+      </div>
+
+      <div id="f11-out"><div class="callvid" id="f11-vid"><i class="tape"></i>
+        <video id="f11-call" class="clip" src="assets/calls/c3-fv.mp4" data-start="4.9" data-duration="12.6" data-has-audio="true" data-volume="0.75" data-track-index="3"></video>
+        <span class="src">VAPI · LIVE TRANSCRIPT</span></div></div>
+      <div class="caps" id="f11-caps" data-layout-allow-overlap>
+        <div class="cap caller" data-t="0.09"><small>CALLER</small>Yes. I had to leave my partner, and I need to change my address.</div>
+        <div class="cap" data-t="6.45"><small>AVA · THE AI</small>I’d put you through to our team now.</div>
+        <div class="cap" data-t="8.61"><small>AVA · THE AI</small>Transfer isn’t connected in this trial, so I’ll end the call.</div>
+      </div>
+
+      <div class="callbar quiet" data-hold id="f11-bar" style="top:820px">▶ RECORDED TEST CALL · VAPI<div class="trk"><i class="fill" id="f11-fill"></i></div></div>
+      <div class="foot" id="f11-foot">TRIAL BUILD: IT SAYS THE TRANSFER LINE, THEN ENDS THE CALL · LIVE TRANSFER IS NEXT</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "leaving a partner" 1.06 · "hands over" 2.42 · "without asking a thing" 3.14
+      const D = 18.3, C = 4.9; // scene length and call-clip start: written by tools/assemble.mjs
+      const tl = gsap.timeline({ paused: true });
+      // slower, softer lay-down than the other scenes
+      const lay = (s, t, r) => tl.fromTo(s, { opacity: 0, y: -18, rotation: r }, { opacity: 1, y: 0, rotation: r, duration: 0.8, ease: "power2.out" }, t);
+      tl.fromTo("#f11-stage", { scale: 1 }, { scale: 1.025, duration: D, ease: "none" }, 0);
+      tl.fromTo("#f11-kick", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 0.1);
+      lay("#f11-a", 0.55, -0.6);
+      lay("#f11-b", 2.3, 0.4);
+
+      tl.fromTo("#f11-pre", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power1.in" }, C - 0.5);
+      lay("#f11-vid", C - 0.2, 0.8);
+      tl.fromTo("#f11-foot", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, C - 0.3);
+      tl.fromTo("#f11-bar", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, C - 0.4);
+      tl.fromTo("#f11-fill", { scaleX: 0 }, { scaleX: 1, duration: D - C - 0.8, ease: "none" }, C);
+
+      // quieter captions: soft fades, no tilt
+      const caps = Array.from(document.querySelectorAll("#f11-caps .cap"));
+      caps.forEach((el, i) => {
+        tl.fromTo(el, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, C + +el.dataset.t);
+        const nx = caps[i + 1];
+        if (nx) tl.fromTo(el, { clipPath: "inset(-60px -60px -80px -60px)" }, { clipPath: "inset(-60px -60px 100% -60px)", duration: 0.15, ease: "power1.in", immediateRender: false }, C + +nx.dataset.t - 0.18);
+      });
+      // the recording lifts off just before it runs out, so no empty frame is left for the tail
+      const L = +document.getElementById("f11-call").dataset.duration;
+      tl.fromTo("#f11-out", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "power1.in" }, C + L - 0.25);
+      window.__timelines["f11"] = tl;
+    })();
+  </script>
+</template>

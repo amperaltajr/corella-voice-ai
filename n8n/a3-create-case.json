@@ -1,0 +1,847 @@
+{
+  "name": "Corella | A3 Create Case",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup checklist before going live\n1. Select the **Corella Tools Secret** Header Auth credential on Receive Case (the same one as A2).\n2. Select the **Corella Token Signing** Crypto credential on Recompute Signature (the same one as A2).\n3. Move the outbox to Postgres with a unique idempotency_key. The data table cannot stop two requests that arrive at the same moment.\n4. Build A5, the worker that creates the cases, and the error workflow.\n5. Test, then publish.",
+        "height": 360,
+        "width": 560,
+        "color": 3
+      },
+      "id": "79344d7b-15c2-4f1c-a70c-f2dc2c09beb7",
+      "name": "Sticky Note f1a12e18",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Entry\nReceive the tool call, check it, remove card numbers.",
+        "height": 464,
+        "width": 892,
+        "color": 4
+      },
+      "id": "2cc91bf6-7dd9-4640-ad5f-579d0b0638d0",
+      "name": "Sticky Note 14575241",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Token check\nAccount cases need the signed token from A2.",
+        "height": 464,
+        "width": 1160,
+        "color": 5
+      },
+      "id": "6456e773-b212-43d0-bc43-a05a6680f09f",
+      "name": "Sticky Note 3384b461",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        816,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Save once\nSame call and case type is saved only once.",
+        "height": 500,
+        "width": 1780,
+        "color": 6
+      },
+      "id": "6d7fa554-57ec-4452-b344-414a64bec173",
+      "name": "Sticky Note 6240d739",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2128,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Safe path\nAnything breaks: save_failed.",
+        "height": 320,
+        "width": 460,
+        "color": 2
+      },
+      "id": "c2c0acc0-45a2-4435-8586-1e38821d7674",
+      "name": "Sticky Note b9e6ab9c",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2960,
+        640
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. Reply and audit",
+        "height": 464,
+        "width": 620,
+        "color": 6
+      },
+      "id": "5bc55d86-3999-49bd-a9c8-d686ab6c1528",
+      "name": "Sticky Note a965e7b1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4000,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "corella/create-case",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "bd55fff7-3423-4a60-a2a1-69e2c182a282",
+      "name": "Receive Case",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        304
+      ],
+      "webhookId": "f03b1764-e74e-4eb8-a159-949d7a1eaf7b",
+      "notesInFlow": true,
+      "notes": "Voice AI tool create_case. Header secret required.",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "8fuDKXYhxwBbBBvE",
+          "name": "Corella Tools Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst body = $input.first().json.body || {};\nconst NEEDS_TOKEN = ['move_in_existing_customer', 'move_out', 'billing_query', 'meter_read'];\nconst NO_TOKEN = ['callback', 'new_customer_enquiry'];\n\n// Card numbers must never be stored: 13 to 19 digits, spaces or dashes allowed.\nconst CARD = /\\d(?:[ -]?\\d){12,18}/g;\nconst scrub = (key, v) => {\n  if (typeof v !== 'string' && typeof v !== 'number') return v;\n  const cleaned = String(v).replace(CARD, '[removed]');\n  return cleaned === String(v) ? v : cleaned;\n};\n\nconst call_id = String(body.call_id || '');\nconst case_type = String(body.case_type || '');\nconst details = body.details && typeof body.details === 'object' && !Array.isArray(body.details) ? body.details : {};\nconst detailsText = JSON.stringify(details, scrub);\nconst needs_token = NEEDS_TOKEN.includes(case_type);\n\nconst valid = /^[A-Za-z0-9_-]{1,64}$/.test(call_id)\n  && (needs_token || NO_TOKEN.includes(case_type))\n  && detailsText.length <= 2000;\n\nif (!valid) {\n  return [{ json: { valid, call_id: call_id.slice(0, 64), response: { ok: false, code: 'bad_request' } } }];\n}\n\nconst parts = String(body.verification_token || '').split('.');\nreturn [{ json: {\n  valid, needs_token, call_id, case_type,\n  details: detailsText,\n  callback_window: String(body.callback_window || '').replace(CARD, '[removed]').slice(0, 100),\n  caller_id: String(body.caller_id || '').slice(0, 20),\n  token_payload: parts[0] || 'missing',\n  signature: parts[1] || ''\n} }];\n"
+      },
+      "id": "8bb2d5ff-8ba9-4cc2-81f4-e9b1a00dd433",
+      "name": "Validate Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        304,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "Case type allow-list, size limit, and card numbers removed before anything is stored."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "aa168ef6-d623-41b3-993e-22b3535cc888",
+      "name": "Request OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "True: continue. False: reply bad_request."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.needs_token }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8f41492e-572b-4ee1-9914-8ba48ff96f35",
+      "name": "Needs Token?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "True: account case, check the A2 token. False: callback or new enquiry."
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "value": "={{ $json.token_payload }}",
+        "dataPropertyName": "expected_signature"
+      },
+      "id": "de70f459-0ae6-40be-9561-765fd12615c7",
+      "name": "Recompute Signature",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        208
+      ],
+      "notesInFlow": true,
+      "onError": "continueErrorOutput",
+      "notes": "HMAC-SHA256 with the same Crypto credential as A2.",
+      "credentials": {
+        "crypto": {
+          "id": "LZ9OHm013Ap8Jenu",
+          "name": "Corella Token Signing"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst req = $('Validate Request').first().json;\nconst expected = $input.first().json.expected_signature;\nlet claims = {};\ntry { claims = JSON.parse(Buffer.from(req.token_payload, 'base64url').toString('utf8')) || {}; } catch (e) { claims = {}; }\n\nconst token_ok = Boolean(expected) && req.signature === expected\n  && claims.c === req.call_id && Number(claims.e) > Date.now() / 1000;\n\nconst out = { call_id: req.call_id, token_ok };\nif (token_ok) out.account_number = claims.a;\nelse out.response = { ok: false, code: 'verification_required' };\nreturn [{ json: out }];\n"
+      },
+      "id": "4c7d86b7-f8a9-48d7-ba3d-53a109b90bc0",
+      "name": "Verify Token",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1488,
+        256
+      ],
+      "notesInFlow": true,
+      "notes": "Signature, same call and not expired. Anything else is rejected."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.token_ok }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2f1b6c81-63bd-45a7-9d74-b0d72ca7db47",
+      "name": "Token Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1792,
+        256
+      ],
+      "notesInFlow": true,
+      "notes": "True: save the case. False: the agent asks the caller to verify."
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst req = $('Validate Request').first().json;\nconst account_number = $input.first().json.account_number || null;\nconst payload = {\n  case_type: req.case_type,\n  details: JSON.parse(req.details),\n  callback_window: req.callback_window,\n  account_number,\n  caller_id: req.needs_token ? null : req.caller_id\n};\nreturn [{ json: { call_id: req.call_id, idempotency_key: req.call_id + ':case:' + req.case_type, payload: JSON.stringify(payload) } }];\n"
+      },
+      "id": "cc6ac604-433a-41a8-82ff-3783d3c6cb1a",
+      "name": "Build Case",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2208,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "One idempotency key per call and case type."
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "HEon1YgZpv8Dw0jd"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "idempotency_key",
+              "keyValue": "={{ $json.idempotency_key }}"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "id": "333bd6c0-d7ff-4a66-8cb5-3c97c2025391",
+      "name": "Find Existing Case",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2496,
+        304
+      ],
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 200,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "notes": "A repeat request must get the same reference."
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst row = $input.first().json;\nif (row.id === undefined && Object.keys(row).length > 0) throw new Error('outbox read failed');\nconst exists = row.id !== undefined;\nreturn [{ json: { exists, row: exists ? row : null } }];\n"
+      },
+      "id": "61b88081-ea47-4f03-849e-ac132b60f061",
+      "name": "Check Existing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2800,
+        304
+      ],
+      "notesInFlow": true,
+      "onError": "continueErrorOutput",
+      "notes": "A failed read goes to Save Failed, never to a second insert."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.exists }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "794c3f20-6a53-42be-b422-6bfc8ce59549",
+      "name": "Already Saved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3104,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "True: reuse the reference. False: save to the outbox."
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst item = $input.first().json;\nconst call_id = $('Build Case').first().json.call_id;\nconst row = item.exists ? item.row : item;\n\nif (row.id === undefined || !row.createdAt) {\n  return [{ json: { call_id, response: { ok: false, code: 'save_failed' } } }];\n}\nconst day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: '2-digit', month: '2-digit', day: '2-digit' })\n  .format(new Date(row.createdAt)).replace(/-/g, '');\nreturn [{ json: { call_id, response: { ok: true, reference: 'CE-' + day + '-' + String(row.id).padStart(4, '0') } } }];\n"
+      },
+      "id": "f0256085-6c5a-4f37-a44c-386081523132",
+      "name": "Build Reference",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3696,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "CE-YYMMDD-number, from the saved row, so a repeat gives the same reference."
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.response) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "cbf6a04b-2502-4558-b4f7-53cf0d6af9ff",
+      "name": "Send Reply",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        4096,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "The only exit. Always HTTP 200 with ok true or false."
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "HEon1YgZpv8Dw0jd"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "idempotency_key": "={{ $('Build Case').first().json.idempotency_key }}",
+            "call_id": "={{ $('Build Case').first().json.call_id }}",
+            "event_type": "case_requested",
+            "payload": "={{ $('Build Case').first().json.payload }}",
+            "status": "pending",
+            "attempts": 0
+          },
+          "schema": [
+            {
+              "id": "idempotency_key",
+              "displayName": "idempotency_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "call_id",
+              "displayName": "call_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event_type",
+              "displayName": "event_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payload",
+              "displayName": "payload",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "attempts",
+              "displayName": "attempts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a38bb76b-4e09-4032-bcc4-4759f6b7a7f5",
+      "name": "Save To Outbox",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3408,
+        448
+      ],
+      "notesInFlow": true,
+      "onError": "continueErrorOutput",
+      "notes": "Saved before anything else. A5 creates the case in the records system later."
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst req = $('Validate Request').first().json;\nreturn [{ json: { call_id: req.call_id, response: { ok: false, code: 'save_failed' } } }];\n"
+      },
+      "id": "0883fab2-a4c3-4a87-9571-f3b5107e0fee",
+      "name": "Save Failed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3104,
+        704
+      ],
+      "notesInFlow": true,
+      "notes": "The agent says the request is noted and gives no reference."
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "LEIP4u3H12Acs5h4"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "call_id": "={{ $json.call_id }}",
+            "event_key": "={{ $json.call_id }}:case:{{ $execution.id }}",
+            "result": "={{ $json.response.ok ? 'ok' : $json.response.code }}"
+          },
+          "schema": [
+            {
+              "id": "call_id",
+              "displayName": "call_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event_key",
+              "displayName": "event_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "result",
+              "displayName": "result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3e687afb-b033-49a1-b85a-d2893f63f0c3",
+      "name": "Write Audit",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4400,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "After replying. Call id and result code only."
+    }
+  ],
+  "connections": {
+    "Receive Case": {
+      "main": [
+        [
+          {
+            "node": "Validate Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Request": {
+      "main": [
+        [
+          {
+            "node": "Request OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request OK?": {
+      "main": [
+        [
+          {
+            "node": "Needs Token?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Token?": {
+      "main": [
+        [
+          {
+            "node": "Recompute Signature",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Case",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recompute Signature": {
+      "main": [
+        [
+          {
+            "node": "Verify Token",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Token": {
+      "main": [
+        [
+          {
+            "node": "Token Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Token Valid?": {
+      "main": [
+        [
+          {
+            "node": "Build Case",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Case": {
+      "main": [
+        [
+          {
+            "node": "Find Existing Case",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Existing Case": {
+      "main": [
+        [
+          {
+            "node": "Check Existing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Existing": {
+      "main": [
+        [
+          {
+            "node": "Already Saved?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already Saved?": {
+      "main": [
+        [
+          {
+            "node": "Build Reference",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save To Outbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Reference": {
+      "main": [
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Reply": {
+      "main": [
+        [
+          {
+            "node": "Write Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save To Outbox": {
+      "main": [
+        [
+          {
+            "node": "Build Reference",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Failed": {
+      "main": [
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "binaryMode": "separate",
+    "timezone": "Australia/Sydney",
+    "saveDataSuccessExecution": "none"
+  },
+  "nodeGroups": [
+    {
+      "id": "76f57271-df8d-4ef7-8975-356aafafc8e2",
+      "name": "Entry",
+      "nodeNames": [
+        "Validate Request",
+        "Request OK?"
+      ],
+      "description": "Checks the request and strips card numbers"
+    },
+    {
+      "id": "174a3f66-2215-4970-8c28-c7bdd7bf08bb",
+      "name": "Check token",
+      "nodeNames": [
+        "Verify Token",
+        "Token Valid?"
+      ],
+      "description": "Only a verified caller can log an account case"
+    },
+    {
+      "id": "d1a63861-eede-438b-a34e-110f0c037f51",
+      "name": "Look for a repeat",
+      "nodeNames": [
+        "Build Case",
+        "Find Existing Case",
+        "Check Existing"
+      ],
+      "description": "Finds an earlier case for this call and type"
+    },
+    {
+      "id": "f92e6e26-27de-4b3a-b023-fa82925855df",
+      "name": "Reply and audit",
+      "nodeNames": [
+        "Send Reply",
+        "Write Audit"
+      ],
+      "description": "One exit for every path, then an audit row"
+    }
+  ],
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

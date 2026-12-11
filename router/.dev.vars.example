@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local development. Never commit real values.
+# Each admin secret must be different: it decides which name goes into the audit log.
+TWILIO_AUTH_TOKEN=local-dev-only
+ADMIN_SECRET_MANUAL=local-dev-manual
+ADMIN_SECRET_WATCHDOG=local-dev-watchdog
+ADMIN_SECRET_OPS=local-dev-ops
+HANDOFF_SECRET=local-dev-only

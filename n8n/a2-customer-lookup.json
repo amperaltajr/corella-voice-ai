@@ -1,0 +1,879 @@
+{
+  "name": "Corella | A2 Customer Lookup",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup checklist before going live\n1. Create a Header Auth credential **Corella Tools Secret** (header X-Corella-Secret, long random value). Select it on Receive Lookup.\n2. Create a Crypto credential **Corella Token Signing** (HMAC secret, long random value). Select it on Sign Token. A3 uses the same one.\n3. Replace Get Customer Record (MOCK data table) with the real records system.\n4. Move attempts and audit to Postgres.\n5. Not built yet: on-call alert for a locked account, and the error workflow (comes with A5).\n6. Test, then publish.",
+        "height": 380,
+        "width": 560,
+        "color": 3
+      },
+      "id": "69d3a3c1-f15e-4a0e-a60c-daa26391c807",
+      "name": "Sticky Note e9b22809",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Entry\nReceive the tool call and check the input.",
+        "height": 380,
+        "width": 872,
+        "color": 4
+      },
+      "id": "f1bb6495-d0fd-4a36-8a6b-08c5abfff61f",
+      "name": "Sticky Note 1e263034",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Lockout\nStop guessing before touching any account.",
+        "height": 380,
+        "width": 840,
+        "color": 5
+      },
+      "id": "a82423f6-03a9-437f-a630-4961c2a0e79a",
+      "name": "Sticky Note bd8993be",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        816,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Identity check\nFetch the record and compare.",
+        "height": 380,
+        "width": 840,
+        "color": 5
+      },
+      "id": "11d93066-d6fb-4314-b48d-6a9f88d890b3",
+      "name": "Sticky Note 984f41ec",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1728,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4a. Verified\nSigned 15 minute token and read-only summary.",
+        "height": 380,
+        "width": 880,
+        "color": 6
+      },
+      "id": "d2c7f132-5aa3-45b4-b807-b845fc13d8d1",
+      "name": "Sticky Note 5d42b68e",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4b. Wrong details\nCount the failure.",
+        "height": 300,
+        "width": 620,
+        "color": 2
+      },
+      "id": "1688c28c-92af-4df0-82d9-6387c2ec0376",
+      "name": "Sticky Note 99146510",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Safe path\nAnything breaks: lookup_unavailable.",
+        "height": 360,
+        "width": 460,
+        "color": 2
+      },
+      "id": "6d9e0a14-2a58-4cb6-b9de-8278e2b33d5f",
+      "name": "Sticky Note 4022d084",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1728,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5. Reply and audit",
+        "height": 380,
+        "width": 620,
+        "color": 6
+      },
+      "id": "138bed07-6d7b-4e58-88d4-bb47cdea2296",
+      "name": "Sticky Note 1fbc53c9",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3648,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "corella/customer-lookup",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "ab6fe215-9c23-4f60-856d-38b2fe9d1b0a",
+      "name": "Receive Lookup",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        304
+      ],
+      "webhookId": "14ff34fa-35e2-44da-939c-5fdacb51d394",
+      "notesInFlow": true,
+      "notes": "Voice AI tool customer_lookup. Header secret required; a missing or wrong secret gets 403.",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "8fuDKXYhxwBbBBvE",
+          "name": "Corella Tools Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst body = $input.first().json.body || {};\nconst verify = body.verify || {};\nconst call_id = String(body.call_id || '');\nconst account_number = String(body.account_number || '').replace(/\\s/g, '');\nconst postcode = String(verify.postcode || '').trim();\nconst date_of_birth = String(verify.date_of_birth || '').trim();\n\nconst valid = /^[A-Za-z0-9_-]{1,64}$/.test(call_id)\n  && /^\\d{6,12}$/.test(account_number)\n  && /^\\d{4}$/.test(postcode)\n  && /^\\d{4}-\\d{2}-\\d{2}$/.test(date_of_birth);\n\nif (!valid) {\n  return [{ json: { valid, call_id: call_id.slice(0, 64), response: { ok: false, code: 'bad_request' } } }];\n}\nreturn [{ json: { valid, call_id, account_number, postcode, date_of_birth } }];\n"
+      },
+      "id": "92adbdbe-a75d-495a-b225-d7cd48cfde3d",
+      "name": "Validate Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        304,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "Checks the shape of every field. Bad input is answered bad_request."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c632fd39-f83c-4f2e-a122-b2a8c0dcd9cb",
+      "name": "Input OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        608,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "True: continue. False: reply bad_request."
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "JpDTOGVUZUuh5xWK"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "call_id",
+              "keyValue": "={{ $json.call_id }}"
+            },
+            {
+              "keyName": "account_number",
+              "keyValue": "={{ $json.account_number }}"
+            }
+          ]
+        },
+        "returnAll": true
+      },
+      "id": "2bb099e5-330a-4297-84be-6da594cef3e9",
+      "name": "Get Failed Attempts",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        896,
+        304
+      ],
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 200,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "notes": "Earlier failed checks for this call OR this account."
+    },
+    {
+      "parameters": {
+        "jsCode": "\n// Our design choices, not a regulatory standard.\nconst MAX_PER_CALL = 3;\nconst MAX_PER_ACCOUNT_24H = 5;\n\nconst req = $('Validate Input').first().json;\nconst since = Date.now() - 24 * 60 * 60 * 1000;\nconst items = $input.all().map(i => i.json);\n\n// A stored row has an id and 'no rows' is an empty object. Anything else means the read failed:\n// stop here, or the lockout would count zero and let the guessing continue.\nif (items.some(r => r.id === undefined && Object.keys(r).length > 0)) throw new Error('attempts read failed');\n\nconst rows = items.filter(r => r.id !== undefined);\nconst callFails = rows.filter(r => r.call_id === req.call_id).length;\nconst accountFails = rows.filter(r => r.account_number === req.account_number && new Date(r.createdAt).getTime() >= since).length;\nconst locked = callFails >= MAX_PER_CALL || accountFails >= MAX_PER_ACCOUNT_24H;\n\nconst out = { call_id: req.call_id, locked, attempts_left_before: Math.min(MAX_PER_CALL - callFails, MAX_PER_ACCOUNT_24H - accountFails) };\nif (locked) out.response = { ok: false, code: 'locked' };\nreturn [{ json: out }];\n"
+      },
+      "id": "866e3271-0eca-4473-9259-324bc844a902",
+      "name": "Check Limits",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        304
+      ],
+      "notesInFlow": true,
+      "onError": "continueErrorOutput",
+      "notes": "Locks after 3 fails in one call, or 5 on one account in 24 hours. Change the numbers here."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.locked }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f3e075ae-1f00-40c0-a68f-7ea248adf1c6",
+      "name": "Locked?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1504,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "True: reply locked, the agent hands off. False: look up the account."
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json.response) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "c29bfda7-1bba-4290-9174-32d753603e98",
+      "name": "Send Reply",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        3744,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "The only exit. Always HTTP 200 with ok true or false."
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "0F62cuUQTPv2Fr8h"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "account_number",
+              "keyValue": "={{ $('Validate Input').first().json.account_number }}"
+            }
+          ]
+        },
+        "limit": 1
+      },
+      "id": "29fb2119-9cd8-4845-804b-cffd6d800f3a",
+      "name": "Get Customer Record",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1808,
+        304
+      ],
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 200,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "notes": "MOCK records system. Replace with an HTTP Request (read-only user, 2.5 s timeout, one retry)."
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst req = $('Validate Input').first().json;\nconst limits = $('Check Limits').first().json;\nconst record = $input.first().json;\n\n// A failed read is not a wrong detail: do not count it against the caller.\nif (record.id === undefined && Object.keys(record).length > 0) throw new Error('records read failed');\n\n// An unknown account gets the same answer as a wrong detail, so account numbers cannot be probed.\nconst verified = record.id !== undefined\n  && record.postcode === req.postcode\n  && record.date_of_birth === req.date_of_birth;\n\nif (verified) return [{ json: { call_id: req.call_id, verified, record } }];\n\nconst left = limits.attempts_left_before - 1;\nconst response = left <= 0 ? { ok: false, code: 'locked' } : { ok: false, code: 'verify_failed', attempts_left: left };\nreturn [{ json: { call_id: req.call_id, verified, response } }];\n"
+      },
+      "id": "8d86fbf7-3854-4327-90c2-08892a631775",
+      "name": "Compare Details",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2096,
+        304
+      ],
+      "notesInFlow": true,
+      "onError": "continueErrorOutput",
+      "notes": "Postcode and date of birth must both match. Unknown account gets the same answer as a wrong detail."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "leftValue": "={{ $json.verified }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "rightValue": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "850f424c-66fa-4be0-88ca-1ad7a9e0c2da",
+      "name": "Verified?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2400,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "True: sign a token and build the summary. False: record the failed attempt."
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst item = $input.first().json;\nconst claims = { c: item.call_id, a: item.record.account_number, e: Math.floor(Date.now() / 1000) + 15 * 60 };\nconst token_payload = Buffer.from(JSON.stringify(claims)).toString('base64url');\nreturn [{ json: { call_id: item.call_id, record: item.record, token_payload } }];\n"
+      },
+      "id": "1783ed8b-7908-4c60-93ef-44541cc0ca5c",
+      "name": "Build Token Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2752,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "Token claims: this call, this account, expires in 15 minutes."
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "value": "={{ $json.token_payload }}",
+        "dataPropertyName": "signature"
+      },
+      "id": "4638521e-a4d2-46f3-bb69-06ee934bd371",
+      "name": "Sign Token",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        3056,
+        304
+      ],
+      "notesInFlow": true,
+      "onError": "continueErrorOutput",
+      "notes": "HMAC-SHA256. The secret lives in the Crypto credential, shared with A3.",
+      "credentials": {
+        "crypto": {
+          "id": "LZ9OHm013Ap8Jenu",
+          "name": "Corella Token Signing"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst item = $input.first().json;\nif (!item.signature) {\n  return [{ json: { call_id: item.call_id, response: { ok: false, code: 'lookup_unavailable' } } }];\n}\nconst record = item.record;\nconst flags = {\n  life_support: record.life_support === true,\n  hardship: record.hardship === true,\n  open_complaint: record.open_complaint === true,\n  priority_protected: record.priority_protected === true\n};\nconst response = { ok: true, verification_token: item.token_payload + '.' + item.signature, flags };\n\n// A protected account gets no customer object, so the agent has nothing it could read out.\nif (!flags.priority_protected) {\n  response.customer = {\n    first_name: record.first_name,\n    balance_due: record.balance_due,\n    due_date: record.due_date,\n    last_payment_date: record.last_payment_date,\n    plan: record.plan\n  };\n}\nreturn [{ json: { call_id: item.call_id, response } }];\n"
+      },
+      "id": "e818e9c7-6a23-4aac-a000-28d8797fcdf7",
+      "name": "Build Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3344,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "Returns only the allowed fields. A priority protected account gets no customer object."
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "JpDTOGVUZUuh5xWK"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "call_id": "={{ $('Validate Input').first().json.call_id }}",
+            "account_number": "={{ $('Validate Input').first().json.account_number }}"
+          },
+          "schema": [
+            {
+              "id": "call_id",
+              "displayName": "call_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "account_number",
+              "displayName": "account_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "29b2a258-f803-45e5-b5de-520330045314",
+      "name": "Record Failed Attempt",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2752,
+        624
+      ],
+      "notesInFlow": true,
+      "onError": "continueErrorOutput",
+      "notes": "Only failures are counted, so a customer who rings often is not locked out."
+    },
+    {
+      "parameters": {
+        "jsCode": "\nreturn [{ json: $('Compare Details').first().json }];\n"
+      },
+      "id": "c053c054-8a02-4e6d-878b-3dc5a61fa5d8",
+      "name": "Failed Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3056,
+        624
+      ],
+      "notesInFlow": true,
+      "notes": "Restores the verify_failed or locked answer after the insert."
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst req = $('Validate Input').first().json;\nreturn [{ json: { call_id: req.call_id, response: { ok: false, code: 'lookup_unavailable' } } }];\n"
+      },
+      "id": "38b9a879-c0a3-41da-8121-c243cdfc0dde",
+      "name": "Lookup Unavailable",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1856,
+        704
+      ],
+      "notesInFlow": true,
+      "notes": "Any failure lands here. The agent offers a person or a callback and never guesses."
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "LEIP4u3H12Acs5h4"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "call_id": "={{ $json.call_id }}",
+            "event_key": "={{ $json.call_id }}:lookup:{{ $execution.id }}",
+            "result": "={{ $json.response.ok ? 'ok' : $json.response.code }}"
+          },
+          "schema": [
+            {
+              "id": "call_id",
+              "displayName": "call_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event_key",
+              "displayName": "event_key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "result",
+              "displayName": "result",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "75fd421f-f7b6-452d-991c-4d37a193638d",
+      "name": "Write Audit",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        4048,
+        304
+      ],
+      "notesInFlow": true,
+      "notes": "After replying. Call id and result code only, no personal data."
+    }
+  ],
+  "connections": {
+    "Receive Lookup": {
+      "main": [
+        [
+          {
+            "node": "Validate Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Input": {
+      "main": [
+        [
+          {
+            "node": "Input OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input OK?": {
+      "main": [
+        [
+          {
+            "node": "Get Failed Attempts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Failed Attempts": {
+      "main": [
+        [
+          {
+            "node": "Check Limits",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Check Limits": {
+      "main": [
+        [
+          {
+            "node": "Locked?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lookup Unavailable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Locked?": {
+      "main": [
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Customer Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Reply": {
+      "main": [
+        [
+          {
+            "node": "Write Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Customer Record": {
+      "main": [
+        [
+          {
+            "node": "Compare Details",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Compare Details": {
+      "main": [
+        [
+          {
+            "node": "Verified?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lookup Unavailable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verified?": {
+      "main": [
+        [
+          {
+            "node": "Build Token Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Failed Attempt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Token Data": {
+      "main": [
+        [
+          {
+            "node": "Sign Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign Token": {
+      "main": [
+        [
+          {
+            "node": "Build Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lookup Unavailable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Summary": {
+      "main": [
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Failed Attempt": {
+      "main": [
+        [
+          {
+            "node": "Failed Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lookup Unavailable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Failed Reply": {
+      "main": [
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lookup Unavailable": {
+      "main": [
+        [
+          {
+            "node": "Send Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "timezone": "Australia/Sydney",
+    "saveDataSuccessExecution": "none",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": [
+    {
+      "id": "70ccb6c7-ff1f-4517-ab67-4b5238923fb8",
+      "name": "Entry",
+      "nodeNames": [
+        "Validate Input",
+        "Input OK?"
+      ],
+      "description": "Checks the tool call before anything is looked up"
+    },
+    {
+      "id": "04f104ce-b177-44f6-bff6-00edd506c747",
+      "name": "Reply and audit",
+      "nodeNames": [
+        "Send Reply",
+        "Write Audit"
+      ],
+      "description": "One exit for every path, then an audit row with no personal data"
+    },
+    {
+      "id": "cb8cd645-82cc-4de7-9858-91c694f7aff9",
+      "name": "Sign token",
+      "nodeNames": [
+        "Build Token Data",
+        "Sign Token"
+      ],
+      "description": "Signed 15 minute token tied to this call and account"
+    },
+    {
+      "id": "923713a3-b943-4dab-82d3-cdd4b05b9b79",
+      "name": "Count attempts",
+      "nodeNames": [
+        "Get Failed Attempts",
+        "Check Limits"
+      ],
+      "description": "Counts earlier failures; a failed read stops the lookup"
+    },
+    {
+      "id": "dae3f565-234f-4a12-a58b-31e2659f2391",
+      "name": "Read and match",
+      "nodeNames": [
+        "Get Customer Record",
+        "Compare Details"
+      ],
+      "description": "Postcode and date of birth must both match"
+    }
+  ],
+  "meta": {
+    "aiBuilderAssisted": true,
+    "builderVariant": "mcp"
+  }
+}

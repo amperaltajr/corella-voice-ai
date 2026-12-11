@@ -1,0 +1,30 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f05-a { left: 150px; top: 290px; font-size: 84px; }
+    #f05-b { left: 330px; top: 540px; font-size: 76px; }
+    .f05-n { font-family: 'JB'; font-size: .5em; letter-spacing: .1em; color: #FF5A4E; vertical-align: .35em; margin-right: 18px; }
+  </style>
+  <div id="root" data-composition-id="f05" data-width="1920" data-height="1080" data-duration="6.78">
+    <div id="f05-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f05-kick">TWO RULES</div>
+      <div class="strip" id="f05-a"><span class="f05-n">01</span>The AI never guesses.</div>
+      <div class="strip" id="f05-b"><span class="f05-n">02</span>When in doubt, it <span class="mark" id="f05-mark">hands over.</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "Two rules" 0.50 · "The AI" 1.62 · "never guesses" 2.50 · "and when in doubt" 3.70 · "hands over" 4.98
+      const tl = gsap.timeline({ paused: true });
+      // index cards slap down: a little faster and from higher than the usual lay-down
+      const slap = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -70, scale: 1.06, rotation: r0 }, { opacity: 1, y: 0, scale: 1, rotation: r1, duration: 0.32, ease: "power4.out" }, t);
+      tl.fromTo("#f05-stage", { scale: 1 }, { scale: 1.035, duration: 6.78, ease: "none" }, 0);
+      tl.fromTo("#f05-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "power2.out" }, 0.45);
+      slap("#f05-a", 1.5, -6, -2.5);
+      slap("#f05-b", 3.6, 5, 1.8);
+      tl.fromTo("#f05-mark", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.45, ease: "power2.out" }, 4.95);
+      window.__timelines["f05"] = tl;
+    })();
+  </script>
+</template>

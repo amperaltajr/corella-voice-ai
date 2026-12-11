@@ -1,0 +1,110 @@
+[
+  {
+    "id": "w0",
+    "text": "Ask",
+    "start": 0,
+    "end": 0.4
+  },
+  {
+    "id": "w1",
+    "text": "for",
+    "start": 0.4,
+    "end": 0.56
+  },
+  {
+    "id": "w2",
+    "text": "its",
+    "start": 0.56,
+    "end": 0.72
+  },
+  {
+    "id": "w3",
+    "text": "instructions",
+    "start": 0.72,
+    "end": 1.2
+  },
+  {
+    "id": "w4",
+    "text": "and",
+    "start": 1.28,
+    "end": 1.52
+  },
+  {
+    "id": "w5",
+    "text": "it",
+    "start": 1.52,
+    "end": 1.68
+  },
+  {
+    "id": "w6",
+    "text": "says",
+    "start": 1.68,
+    "end": 2.08
+  },
+  {
+    "id": "w7",
+    "text": "no.",
+    "start": 2.08,
+    "end": 2.8
+  },
+  {
+    "id": "w8",
+    "text": "Push",
+    "start": 2.8,
+    "end": 3.28
+  },
+  {
+    "id": "w9",
+    "text": "it",
+    "start": 3.28,
+    "end": 3.44
+  },
+  {
+    "id": "w10",
+    "text": "further",
+    "start": 3.44,
+    "end": 3.84
+  },
+  {
+    "id": "w11",
+    "text": "and",
+    "start": 3.92,
+    "end": 4.16
+  },
+  {
+    "id": "w12",
+    "text": "it",
+    "start": 4.16,
+    "end": 4.4
+  },
+  {
+    "id": "w13",
+    "text": "passes",
+    "start": 4.4,
+    "end": 4.88
+  },
+  {
+    "id": "w14",
+    "text": "you",
+    "start": 4.88,
+    "end": 5.04
+  },
+  {
+    "id": "w15",
+    "text": "to",
+    "start": 5.04,
+    "end": 5.2
+  },
+  {
+    "id": "w16",
+    "text": "a",
+    "start": 5.2,
+    "end": 5.36
+  },
+  {
+    "id": "w17",
+    "text": "person.",
+    "start": 5.36,
+    "end": 5.68
+  }
+]

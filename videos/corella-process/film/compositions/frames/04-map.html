@@ -1,0 +1,57 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    .f04-n { height: 104px; display: flex; flex-direction: column; justify-content: center; }
+    .f04-line { stroke: #F2EFE6; stroke-width: 3; }
+    .f04-q { font-size: 38px; }
+  </style>
+  <div id="root" data-composition-id="f04" data-width="1920" data-height="1080" data-duration="17.82">
+    <div id="f04-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f04-kick">THE MAP · ONE CALL, START TO END</div>
+      <svg class="pen" width="1920" height="1080" viewBox="0 0 1920 1080">
+        <path id="f04-p1" class="f04-line" d="M410 540 H500"/>
+        <path id="f04-p2" class="f04-line" d="M880 540 C 950 540, 950 320, 1020 320"/>
+        <path id="f04-p3" class="f04-line" d="M880 540 H1020"/>
+        <path id="f04-p4" d="M880 540 C 950 540, 950 760, 1020 760" stroke="#FF5A4E" stroke-width="5"/>
+        <path id="f04-p5" d="M1420 760 H1460" stroke="#F2EFE6aa" stroke-width="3" stroke-dasharray="8 8"/>
+      </svg>
+      <div class="box f04-n" id="f04-n1" style="left:120px;top:488px;width:290px"><small>TWILIO</small>Call comes in</div>
+      <div class="box f04-n" id="f04-n2" style="left:500px;top:488px;width:380px"><small>VAPI · THE VOICE AI</small>AI answers</div>
+      <div class="hand f04-q" id="f04-q1" style="left:510px;top:612px">“I’m an AI assistant…</div>
+      <div class="hand f04-q" id="f04-q2" style="left:540px;top:662px">…and this call is recorded.”</div>
+      <div class="box f04-n" id="f04-n3" style="left:1020px;top:268px;width:400px"><small>ACCOUNT QUESTIONS · A2</small>Identity check first</div>
+      <div class="box f04-n" id="f04-n4" style="left:1020px;top:488px;width:400px"><small>REQUESTS · A3</small>Reference number</div>
+      <div class="box red f04-n" id="f04-n5" style="left:1020px;top:708px;width:400px"><small>ANYTHING RISKY</small>Straight to a person</div>
+      <div class="box dash f04-n" id="f04-n6" style="left:1460px;top:708px;width:300px"><small>NOT BUILT YET</small>Live transfer</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "map" 1.30 · "call comes in" 2.34 · "The AI" 3.70 · "says it's an AI" 4.58 · "recorded" 7.46
+      // "Account questions" 8.58 · "identity check" 10.10 · "Requests" 11.78 · "reference number" 13.06 · "Anything risky" 14.26 · "person" 16.18
+      const tl = gsap.timeline({ paused: true });
+      const lay = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -40, rotation: r0 }, { opacity: 1, y: 0, rotation: r1, duration: 0.45, ease: "power3.out" }, t);
+      const draw = (s, t, d) => { const p = document.querySelector(s); const L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L;
+        tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d || 0.4, ease: "power2.inOut" }, t); };
+      const note = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, t);
+
+      tl.fromTo("#f04-stage", { scale: 1 }, { scale: 1.035, duration: 17.82, ease: "none" }, 0);
+      tl.fromTo("#f04-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0.9);
+      lay("#f04-n1", 2.2, 3, -1);
+      draw("#f04-p1", 3.4, 0.3);
+      lay("#f04-n2", 3.65, -3, 0.6);
+      note("#f04-q1", 4.6);
+      note("#f04-q2", 7.3);
+      draw("#f04-p2", 8.5, 0.45);
+      lay("#f04-n3", 8.85, 3, -0.8);
+      draw("#f04-p3", 11.7, 0.3);
+      lay("#f04-n4", 11.95, -3, 0.7);
+      draw("#f04-p4", 14.2, 0.45);
+      lay("#f04-n5", 14.6, 3, -1.2);
+      tl.fromTo("#f04-p5", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 16.5);
+      tl.fromTo("#f04-n6", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 16.6);
+      window.__timelines["f04"] = tl;
+    })();
+  </script>
+</template>

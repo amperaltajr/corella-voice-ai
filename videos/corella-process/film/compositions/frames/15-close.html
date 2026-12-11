@@ -1,0 +1,32 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f15-a { left: 150px; top: 230px; font-size: 88px; }
+    #f15-b { left: 300px; top: 430px; font-size: 88px; }
+    #f15-k { position: absolute; left: 150px; top: 690px; font-family: 'JB'; font-size: 22px; letter-spacing: .18em; color: #FFD400; }
+    #f15-url { position: absolute; left: 146px; top: 730px; font-family: 'Grotesk'; font-weight: 700; font-size: 104px; letter-spacing: -.03em; color: #F2EFE6; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="f15" data-width="1920" data-height="1080" data-duration="9.22">
+    <div id="f15-stage" class="stage" data-layout-allow-overflow>
+      <div class="strip" id="f15-a">Decide when the AI <span class="mark" id="f15-mark">hands over.</span></div>
+      <div class="strip" id="f15-b">Then build the system.</div>
+      <div id="f15-k">PLAN WITH ME</div>
+      <div id="f15-url">martinperalta.dev</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "Decide" 0.50 · "hands over" 1.78 · "Then" 2.82 · "build the system" 3.14 · "Plan with me" 4.74 · "martinperalta.dev" 5.86
+      const tl = gsap.timeline({ paused: true });
+      const lay = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -40, rotation: r0 }, { opacity: 1, y: 0, rotation: r1, duration: 0.45, ease: "power3.out" }, t);
+      tl.fromTo("#f15-stage", { scale: 1 }, { scale: 1.035, duration: 9.22, ease: "none" }, 0);
+      lay("#f15-a", 0.35, 2, -0.8);
+      tl.fromTo("#f15-mark", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.5, ease: "power2.out" }, 1.75);
+      lay("#f15-b", 2.65, -2, 0.7);
+      tl.fromTo("#f15-k", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 4.65);
+      tl.fromTo("#f15-url", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.out" }, 5.75);
+      window.__timelines["f15"] = tl;
+    })();
+  </script>
+</template>

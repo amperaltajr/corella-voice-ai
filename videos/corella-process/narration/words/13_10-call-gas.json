@@ -1,0 +1,80 @@
+[
+  {
+    "id": "w0",
+    "text": "Say",
+    "start": 0,
+    "end": 0.32
+  },
+  {
+    "id": "w1",
+    "text": "you",
+    "start": 0.32,
+    "end": 0.48
+  },
+  {
+    "id": "w2",
+    "text": "smell",
+    "start": 0.48,
+    "end": 0.88
+  },
+  {
+    "id": "w3",
+    "text": "gas",
+    "start": 0.88,
+    "end": 1.44
+  },
+  {
+    "id": "w4",
+    "text": "and",
+    "start": 1.52,
+    "end": 1.76
+  },
+  {
+    "id": "w5",
+    "text": "the",
+    "start": 1.76,
+    "end": 1.92
+  },
+  {
+    "id": "w6",
+    "text": "safety",
+    "start": 1.92,
+    "end": 2.4
+  },
+  {
+    "id": "w7",
+    "text": "message",
+    "start": 2.4,
+    "end": 2.8
+  },
+  {
+    "id": "w8",
+    "text": "comes",
+    "start": 2.8,
+    "end": 3.2
+  },
+  {
+    "id": "w9",
+    "text": "first.",
+    "start": 3.2,
+    "end": 3.84
+  },
+  {
+    "id": "w10",
+    "text": "No",
+    "start": 3.84,
+    "end": 4.16
+  },
+  {
+    "id": "w11",
+    "text": "account",
+    "start": 4.16,
+    "end": 4.64
+  },
+  {
+    "id": "w12",
+    "text": "questions.",
+    "start": 4.64,
+    "end": 5.2
+  }
+]

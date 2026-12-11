@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="assets/fonts.css"><style>
+body{background:#EFE9DD;color:#1E1B4B;font-family:Grotesk;position:relative}
+.top{position:absolute;left:0;right:0;top:70px;text-align:center;font-family:JB;font-size:17px;letter-spacing:.2em;color:#6D6A8A}
+.ring{position:absolute;left:50%;top:200px;transform:translateX(-50%);width:340px;height:340px}
+.who{position:absolute;left:50%;top:330px;transform:translateX(-50%);width:170px;height:170px;border-radius:50%;background:#1E1B4B;color:#EFE9DD;display:flex;align-items:center;justify-content:center;font-family:Instrument;font-size:64px;font-style:italic}
+.said{position:absolute;left:0;right:0;top:580px;text-align:center;font-family:Instrument;font-size:92px;line-height:1.05;letter-spacing:-.01em}
+.said em{color:#E0573A}
+.said .dim{color:#1E1B4B40}
+.who2{position:absolute;left:0;right:0;top:540px;text-align:center;font-family:JB;font-size:16px;letter-spacing:.2em;color:#E0573A}
+.chips{position:absolute;left:0;right:0;top:820px;display:flex;justify-content:center;gap:16px}
+.chips span{font-family:JB;font-size:16px;letter-spacing:.1em;padding:10px 18px;border:2px solid #1E1B4B;border-radius:999px}
+.chips span.h{background:#E0573A;border-color:#E0573A;color:#fff}
+.bar{position:absolute;left:160px;right:160px;bottom:90px;height:4px;background:#1E1B4B22}
+.bar i{display:block;width:38%;height:100%;background:#1E1B4B}
+.time{position:absolute;left:160px;right:160px;bottom:52px;display:flex;justify-content:space-between;font-family:JB;font-size:15px;color:#6D6A8A}
+.ev{position:absolute;right:80px;top:150px;width:300px;transform:rotate(3deg);background:#fff;padding:10px;box-shadow:0 16px 30px #1E1B4B22}
+.ev img{width:100%;display:block}
+.ev p{font-family:JB;font-size:12px;color:#6D6A8A;margin-top:8px;letter-spacing:.08em}
+</style></head><body>
+<div class="top">SCENARIO 02 · RECORDED TEST CALL · NAME CHANGED · MOCK DATA</div>
+<svg class="ring" viewBox="0 0 340 340"><g stroke="#E0573A" stroke-width="5" stroke-linecap="round">
+<script>/* static bars */</script>
+</g></svg>
+<div class="who">Ava</div>
+<div class="who2">AVA · AI ASSISTANT</div>
+<div class="said">"If anyone is in danger,<br><em>hang up and call triple 0.</em><span class="dim"> …"</span></div>
+<div class="chips"><span>CALLER: "I SMELL GAS"</span><span class="h">SAFETY LINE FIRST</span><span>0 ACCOUNT QUESTIONS</span></div>
+<div class="ev"><img src="assets/gas-transcript.png"><p>FULL TRANSCRIPT</p></div>
+<div class="bar"><i></i></div>
+<div class="time"><span>0:14</span><span>Say you smell gas, and the safety message comes first.</span><span>0:39</span></div>
+<script>
+const g=document.querySelector('.ring g');const n=64;
+for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const h=14+Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*46;
+const r1=100,r2=r1+h;const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+l.setAttribute('x1',170+Math.cos(a)*r1);l.setAttribute('y1',170+Math.sin(a)*r1);l.setAttribute('x2',170+Math.cos(a)*r2);l.setAttribute('y2',170+Math.sin(a)*r2);g.appendChild(l);}
+</script>
+</body></html>

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "w0",
+    "text": "Decide",
+    "start": 0,
+    "end": 0.4
+  },
+  {
+    "id": "w1",
+    "text": "when",
+    "start": 0.4,
+    "end": 0.64
+  },
+  {
+    "id": "w2",
+    "text": "the",
+    "start": 0.64,
+    "end": 0.8
+  },
+  {
+    "id": "w3",
+    "text": "AI",
+    "start": 0.8,
+    "end": 1.28
+  },
+  {
+    "id": "w4",
+    "text": "hands",
+    "start": 1.28,
+    "end": 1.68
+  },
+  {
+    "id": "w5",
+    "text": "over,",
+    "start": 1.84,
+    "end": 2.32
+  },
+  {
+    "id": "w6",
+    "text": "then",
+    "start": 2.32,
+    "end": 2.48
+  },
+  {
+    "id": "w7",
+    "text": "build",
+    "start": 2.64,
+    "end": 3.04
+  },
+  {
+    "id": "w8",
+    "text": "the",
+    "start": 3.04,
+    "end": 3.28
+  },
+  {
+    "id": "w9",
+    "text": "system.",
+    "start": 3.28,
+    "end": 4.24
+  },
+  {
+    "id": "w10",
+    "text": "Plan",
+    "start": 4.24,
+    "end": 4.56
+  },
+  {
+    "id": "w11",
+    "text": "with",
+    "start": 4.72,
+    "end": 4.8
+  },
+  {
+    "id": "w12",
+    "text": "me",
+    "start": 4.88,
+    "end": 5.04
+  },
+  {
+    "id": "w13",
+    "text": "at",
+    "start": 5.2,
+    "end": 5.36
+  },
+  {
+    "id": "w14",
+    "text": "martinperalta.dev.",
+    "start": 5.36,
+    "end": 7.2
+  }
+]

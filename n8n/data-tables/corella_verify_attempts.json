@@ -1,0 +1,14 @@
+{
+  "name": "corella_verify_attempts",
+  "id": "JpDTOGVUZUuh5xWK",
+  "columns": [
+    {
+      "name": "call_id",
+      "type": "string"
+    },
+    {
+      "name": "account_number",
+      "type": "string"
+    }
+  ]
+}

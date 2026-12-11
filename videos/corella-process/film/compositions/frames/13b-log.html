@@ -1,0 +1,37 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f13b-log { position: absolute; left: 150px; top: 230px; background: #F2EFE6; color: #16161A; padding: 30px 40px 34px; box-shadow: 0 20px 40px #0009; font-family: 'JB'; font-size: 24px; line-height: 2.0; white-space: nowrap; }
+    #f13b-log span { display: block; }
+    #f13b-log em { font-style: normal; color: #16161Acc; margin-right: 22px; }
+  </style>
+  <div id="root" data-composition-id="f13b" data-width="1920" data-height="1080" data-duration="5.5">
+    <div id="f13b-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f13b-kick">BUILD LOG · GIT · 7 COMMITS · 10–11 DEC 2026</div>
+      <div id="f13b-log">
+        <span id="f13b-1"><em>dd3b2dc</em>Add Corella Energy voice AI call center design and A1 Call Router</span>
+        <span id="f13b-2"><em>49852bb</em>Never drop a caller when the voice AI stops mid-call; add agent prompt</span>
+        <span id="f13b-3"><em>98f4011</em>Build A2 and A3 in n8n with mock data and test them over HTTP</span>
+        <span id="f13b-4"><em>04066a7</em>Record the Vapi voice trial and fix the agent prompt</span>
+        <span id="f13b-5"><span class="mark" id="f13b-mark"><em>ae28e70</em>Add family violence cues and record the danger and transfer voice tests</span></span>
+        <span id="f13b-6"><em>58751a7</em>Record the model change and recorded calls, and back up the n8n workflows</span>
+        <span id="f13b-7"><em>d88ac34</em>Document two open security issues in A2 and A3</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // no narration: sits under the end of line 13 and the music
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#f13b-stage", { scale: 1 }, { scale: 1.035, duration: 5.5, ease: "none" }, 0);
+      tl.fromTo("#f13b-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0.05);
+      tl.fromTo("#f13b-log", { opacity: 0, y: -40, rotation: 2 }, { opacity: 1, y: 0, rotation: -0.6, duration: 0.45, ease: "power3.out" }, 0.15);
+      // each commit prints in order, oldest first
+      ["#f13b-1", "#f13b-2", "#f13b-3", "#f13b-4", "#f13b-5", "#f13b-6", "#f13b-7"].forEach((s, i) =>
+        tl.fromTo(s, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: "power1.out" }, 0.45 + i * 0.16));
+      tl.fromTo("#f13b-mark", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.55, ease: "power2.out" }, 2.0);
+      window.__timelines["f13b"] = tl;
+    })();
+  </script>
+</template>

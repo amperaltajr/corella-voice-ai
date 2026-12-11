@@ -1,0 +1,44 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f06-vapi img { height: 560px; }
+    #f06-n8n img { width: 860px; }
+    #f06-vapi .tape { left: 97px; }
+    #f06-n8n .tape { left: 355px; }
+    #f06-lab { position: absolute; left: 640px; top: 418px; font-family: 'JB'; font-size: 20px; letter-spacing: .14em; color: #F2EFE6; }
+  </style>
+  <div id="root" data-composition-id="f06" data-width="1920" data-height="1080" data-duration="9.91">
+    <div id="f06-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f06-kick">THE STACK · WHO CARRIES WHAT</div>
+      <div class="shot" id="f06-vapi" style="left:230px;top:225px"><i class="tape"></i><img src="assets/shots/vapi-balance.png" alt=""><span class="src">VAPI · THE VOICE · TEST CALL</span></div>
+      <div class="shot" id="f06-n8n" style="left:880px;top:300px"><i class="tape"></i><img src="assets/shots/n8n-folder.png" alt=""><span class="src">N8N · THE ACTIONS · A2 + A3</span></div>
+      <svg class="pen" width="1920" height="1080" viewBox="0 0 1920 1080">
+        <path id="f06-link" d="M590 480 C 680 470, 780 470, 870 480" stroke="#F2EFE6" stroke-width="3" stroke-dasharray="10 9"/>
+        <path id="f06-x1" d="M710 455 L 750 495" stroke="#FF5A4E" stroke-width="6"/>
+        <path id="f06-x2" d="M750 455 L 710 495" stroke="#FF5A4E" stroke-width="6"/>
+      </svg>
+      <div id="f06-lab">TEXT ONLY</div>
+      <div class="hand" id="f06-note" style="left:900px;top:680px">no audio crosses this line</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "voice" 0.66 · "Vapi" 1.46 · "business actions" 2.74 · "n eight n" 4.34 · "n eight n" 6.02 · "never" 7.38 · "audio" 8.34
+      const tl = gsap.timeline({ paused: true });
+      const lay = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -40, rotation: r0 }, { opacity: 1, y: 0, rotation: r1, duration: 0.45, ease: "power3.out" }, t);
+      const draw = (s, t) => { const p = document.querySelector(s); const L = p.getTotalLength(); p.style.strokeDasharray = L + " " + L;
+        tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: 0.18, ease: "power2.out" }, t); };
+      tl.fromTo("#f06-stage", { scale: 1 }, { scale: 1.035, duration: 9.91, ease: "none" }, 0);
+      tl.fromTo("#f06-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0.05);
+      lay("#f06-vapi", 0.9, 4, -2.2);
+      lay("#f06-n8n", 2.75, -4, 1.4);
+      tl.fromTo("#f06-link", { strokeDashoffset: 60, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 4.6);
+      tl.fromTo("#f06-lab", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 4.8);
+      draw("#f06-x1", 7.35);
+      draw("#f06-x2", 7.5);
+      tl.fromTo("#f06-note", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 7.7);
+      window.__timelines["f06"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,52 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f14a-tx { position: absolute; left: 150px; top: 230px; background: #F2EFE6; color: #16161A; padding: 28px 40px 32px; box-shadow: 0 20px 40px #0009; font-family: 'JB'; font-size: 30px; line-height: 1.9; white-space: nowrap; }
+    #f14a-tx span.ln { display: block; }
+    #f14a-tx em { font-style: normal; color: #16161Acc; margin-right: 26px; font-size: 22px; letter-spacing: .14em; }
+    .f14a-v { position: relative; display: inline-block; }
+    .f14a-cv { position: absolute; left: -6px; right: -6px; top: 4px; bottom: 4px; background: #16161A; transform-origin: 0 50%; }
+    .f14a-n { width: 560px; height: 116px; display: flex; flex-direction: column; justify-content: center; top: 690px; }
+  </style>
+  <div id="root" data-composition-id="f14a" data-width="1920" data-height="1080" data-duration="14.85">
+    <div id="f14a-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f14a-kick">THE DATA · DESIGNED, NOT BUILT</div>
+      <div id="f14a-tx">
+        <span class="ln"><em>CALLER</em>My card is <span class="f14a-v">4111 1111 1111 1111<i class="f14a-cv" id="f14a-c1"></i></span>.</span>
+        <span class="ln"><em>CALLER</em>Date of birth, <span class="f14a-v">8 April 1980<i class="f14a-cv" id="f14a-c2"></i></span>.</span>
+        <span class="ln"><em>CALLER</em>It’s <span class="f14a-v">j.citizen@example.com<i class="f14a-cv" id="f14a-c3"></i></span>.</span>
+      </div>
+      <div class="stamp" id="f14a-s" style="left:1240px;top:330px">BLANKED BEFORE SAVING</div>
+      <div class="box dash f14a-n" id="f14a-db" style="left:150px"><small>THE DATABASE · DESIGNED</small>Postgres · the call record</div>
+      <div class="box f14a-n" id="f14a-tw" style="left:1120px"><small>THE PHONE PROVIDER</small>Twilio · the recording</div>
+      <svg class="pen" width="1920" height="1080" viewBox="0 0 1920 1080">
+        <path id="f14a-link" d="M716 748 C 860 700, 980 700, 1112 748" stroke="#FF5A4E" stroke-width="3" stroke-dasharray="10 9"/>
+      </svg>
+      <div class="hand" id="f14a-note" style="left:800px;top:620px">a link only</div>
+      <div class="foot" id="f14a-foot">ILLUSTRATION · MOCK CALLER · SOURCE: A4 POST-CALL TECHNICAL DOC</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "designed" 1.70 · "Card numbers" 3.14 · "dates of birth" 4.10 · "emails" 5.22 · "blanked out" 6.18 · "saved" 7.94
+      // "Recordings" 8.90 · "phone provider" 10.26 · "database" 11.70 · "only a link" 12.66
+      const tl = gsap.timeline({ paused: true });
+      const lay = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -40, rotation: r0 }, { opacity: 1, y: 0, rotation: r1, duration: 0.45, ease: "power3.out" }, t);
+      const bar = (s, t) => tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.inOut" }, t);
+      tl.fromTo("#f14a-stage", { scale: 1 }, { scale: 1.035, duration: 14.85, ease: "none" }, 0);
+      tl.fromTo("#f14a-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 1.0);
+      lay("#f14a-tx", 1.6, 2, -0.6);
+      tl.fromTo("#f14a-foot", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 2.0);
+      bar("#f14a-c1", 3.1);
+      bar("#f14a-c2", 4.1);
+      bar("#f14a-c3", 5.2);
+      tl.fromTo("#f14a-s", { opacity: 0, scale: 1.5, rotation: -2 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.2, ease: "power3.in" }, 7.85);
+      lay("#f14a-tw", 8.85, -3, 1);
+      tl.fromTo("#f14a-db", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 11.6);
+      tl.fromTo("#f14a-link", { strokeDashoffset: 120, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 12.4);
+      tl.fromTo("#f14a-note", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 12.65);
+      window.__timelines["f14a"] = tl;
+    })();
+  </script>
+</template>

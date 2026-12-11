@@ -1,0 +1,141 @@
+{
+  "name": "corella_customers_mock",
+  "id": "0F62cuUQTPv2Fr8h",
+  "columns": [
+    {
+      "name": "account_number",
+      "type": "string"
+    },
+    {
+      "name": "postcode",
+      "type": "string"
+    },
+    {
+      "name": "date_of_birth",
+      "type": "string"
+    },
+    {
+      "name": "first_name",
+      "type": "string"
+    },
+    {
+      "name": "balance_due",
+      "type": "number"
+    },
+    {
+      "name": "due_date",
+      "type": "string"
+    },
+    {
+      "name": "last_payment_date",
+      "type": "string"
+    },
+    {
+      "name": "plan",
+      "type": "string"
+    },
+    {
+      "name": "life_support",
+      "type": "boolean"
+    },
+    {
+      "name": "hardship",
+      "type": "boolean"
+    },
+    {
+      "name": "open_complaint",
+      "type": "boolean"
+    },
+    {
+      "name": "priority_protected",
+      "type": "boolean"
+    }
+  ],
+  "rows": [
+    {
+      "account_number": "12345678",
+      "postcode": "2000",
+      "date_of_birth": "1980-04-12",
+      "first_name": "Sam",
+      "balance_due": 182.4,
+      "due_date": "2026-12-20",
+      "last_payment_date": "2026-11-18",
+      "plan": "Saver Home",
+      "life_support": false,
+      "hardship": false,
+      "open_complaint": false,
+      "priority_protected": false,
+      "id": 1,
+      "createdAt": "2026-12-10T04:01:14.257Z",
+      "updatedAt": "2026-12-10T04:01:14.257Z"
+    },
+    {
+      "account_number": "22222222",
+      "postcode": "3000",
+      "date_of_birth": "1975-09-30",
+      "first_name": "Alex",
+      "balance_due": 96.1,
+      "due_date": "2026-12-18",
+      "last_payment_date": "2026-11-20",
+      "plan": "Saver Home",
+      "life_support": true,
+      "hardship": false,
+      "open_complaint": false,
+      "priority_protected": false,
+      "id": 2,
+      "createdAt": "2026-12-10T04:01:14.257Z",
+      "updatedAt": "2026-12-10T04:01:14.257Z"
+    },
+    {
+      "account_number": "33333333",
+      "postcode": "4000",
+      "date_of_birth": "1990-01-05",
+      "first_name": "Jo",
+      "balance_due": 640,
+      "due_date": "2026-12-12",
+      "last_payment_date": "2026-08-02",
+      "plan": "Flex Daily",
+      "life_support": false,
+      "hardship": true,
+      "open_complaint": false,
+      "priority_protected": false,
+      "id": 3,
+      "createdAt": "2026-12-10T04:01:14.257Z",
+      "updatedAt": "2026-12-10T04:01:14.257Z"
+    },
+    {
+      "account_number": "44444444",
+      "postcode": "5000",
+      "date_of_birth": "1988-07-21",
+      "first_name": "Kim",
+      "balance_due": 0,
+      "due_date": "2027-01-10",
+      "last_payment_date": "2026-12-01",
+      "plan": "Saver Home",
+      "life_support": false,
+      "hardship": false,
+      "open_complaint": false,
+      "priority_protected": true,
+      "id": 4,
+      "createdAt": "2026-12-10T04:01:14.257Z",
+      "updatedAt": "2026-12-10T04:01:14.257Z"
+    },
+    {
+      "account_number": "55555555",
+      "postcode": "6000",
+      "date_of_birth": "1969-03-14",
+      "first_name": "Pat",
+      "balance_due": 210.75,
+      "due_date": "2026-12-22",
+      "last_payment_date": "2026-10-30",
+      "plan": "Flex Daily",
+      "life_support": false,
+      "hardship": false,
+      "open_complaint": true,
+      "priority_protected": false,
+      "id": 5,
+      "createdAt": "2026-12-10T04:01:14.257Z",
+      "updatedAt": "2026-12-10T04:01:14.257Z"
+    }
+  ]
+}

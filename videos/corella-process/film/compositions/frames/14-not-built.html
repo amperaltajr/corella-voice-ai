@@ -1,0 +1,60 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    .f14-n { height: 104px; display: flex; flex-direction: column; justify-content: center; }
+    .f14-d { font-size: 25px; }
+    .f14-d .tag { position: absolute; right: -14px; top: -16px; margin: 0; }
+    #f14-built { position: absolute; inset: 0; }
+    .f14-line { stroke: #F2EFE6; stroke-width: 3; }
+  </style>
+  <div id="root" data-composition-id="f14" data-width="1920" data-height="1080" data-duration="12.17">
+    <div id="f14-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f14-kick">NOT BUILT YET · ON THE MAP AS NEXT</div>
+      <!-- the map from frame 04, dimmed -->
+      <div id="f14-built">
+        <svg class="pen" width="1920" height="1080" viewBox="0 0 1920 1080">
+          <path class="f14-line" d="M410 540 H500"/>
+          <path class="f14-line" d="M880 540 C 950 540, 950 320, 1020 320"/>
+          <path class="f14-line" d="M880 540 H1020"/>
+          <path d="M880 540 C 950 540, 950 760, 1020 760" stroke="#FF5A4E" stroke-width="5"/>
+        </svg>
+        <div class="box f14-n" style="left:120px;top:488px;width:290px"><small>TWILIO</small>Call comes in</div>
+        <div class="box f14-n" style="left:500px;top:488px;width:380px"><small>VAPI · THE VOICE AI</small>AI answers</div>
+        <div class="box f14-n" style="left:1020px;top:268px;width:400px"><small>ACCOUNT QUESTIONS · A2</small>Identity check first</div>
+        <div class="box f14-n" style="left:1020px;top:488px;width:400px"><small>REQUESTS · A3</small>Reference number</div>
+        <div class="box red f14-n" style="left:1020px;top:708px;width:400px"><small>ANYTHING RISKY</small>Straight to a person</div>
+      </div>
+      <svg class="pen" width="1920" height="1080" viewBox="0 0 1920 1080">
+        <path id="f14-c1" d="M1420 760 H1460" stroke="#F2EFE6aa" stroke-width="3" stroke-dasharray="8 8"/>
+        <path id="f14-c2" d="M690 592 V720" stroke="#F2EFE6aa" stroke-width="3" stroke-dasharray="8 8"/>
+      </svg>
+      <div class="box dash f14-n f14-d" id="f14-d1" style="left:1460px;top:708px;width:300px"><small>TO A PERSON, LIVE</small>Live transfer<span class="tag" id="f14-t1">NEXT</span></div>
+      <div class="box dash f14-n f14-d" id="f14-d2" style="left:500px;top:720px;width:380px"><small>IF VAPI FAILS</small>Backup voice AI<span class="tag" id="f14-t2">NEXT</span></div>
+      <div class="box dash f14-n f14-d" id="f14-d3" style="left:120px;top:268px;width:290px"><small>IF A SERVER FAILS</small>Standby server<span class="tag" id="f14-t3">NEXT</span></div>
+      <div class="box dash f14-n f14-d" id="f14-d4" style="left:500px;top:268px;width:380px"><small>REAL CALL LOAD</small>Volume testing<span class="tag" id="f14-t4">NEXT</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "Not built yet" 0.58 · "live transfer" 1.94 · "backup voice provider" 3.22 · "standby server" 4.90 · "testing at real call volume" 6.34 · "on the map" 8.90 · "marked as next" 9.78
+      const tl = gsap.timeline({ paused: true });
+      const show = (s, t) => tl.fromTo(s, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, t);
+      const tag = (s, t) => tl.fromTo(s, { opacity: 0, scale: 1.6, rotation: 8 }, { opacity: 1, scale: 1, rotation: 4, duration: 0.2, ease: "power3.in" }, t);
+      tl.fromTo("#f14-stage", { scale: 1 }, { scale: 1.035, duration: 12.17, ease: "none" }, 0);
+      tl.fromTo("#f14-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0.5);
+      tl.fromTo("#f14-built", { opacity: 0 }, { opacity: 0.4, duration: 0.5, ease: "power1.out" }, 0.05);
+      tl.fromTo("#f14-c1", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 1.85);
+      show("#f14-d1", 1.9);
+      tl.fromTo("#f14-c2", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 3.15);
+      show("#f14-d2", 3.2);
+      show("#f14-d3", 4.85);
+      show("#f14-d4", 6.3);
+      tag("#f14-t1", 9.75);
+      tag("#f14-t2", 9.95);
+      tag("#f14-t3", 10.15);
+      tag("#f14-t4", 10.35);
+      window.__timelines["f14"] = tl;
+    })();
+  </script>
+</template>

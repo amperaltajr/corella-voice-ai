@@ -1,0 +1,33 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f03b-a { left: 150px; top: 215px; font-size: 66px; }
+    #f03b-b { left: 250px; top: 395px; font-size: 66px; }
+    .f03b-lane { width: 640px; font-size: 32px; }
+  </style>
+  <div id="root" data-composition-id="f03b" data-width="1920" data-height="1080" data-duration="8.54">
+    <div id="f03b-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f03b-kick">CASE BRIEF · 2 / 4 · THE GOAL</div>
+      <div class="strip" id="f03b-a">An AI that answers the routine calls,</div>
+      <div class="strip" id="f03b-b">and hands the risky ones to <span class="mark" id="f03b-mark">a person, fast.</span></div>
+      <div class="box f03b-lane" id="f03b-l1" style="left:150px;top:640px"><small>ROUTINE CALLS</small>The AI answers</div>
+      <div class="box red f03b-lane" id="f03b-l2" style="left:880px;top:640px"><small>RISKY CALLS</small>A person takes over</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "An" 1.62 · "routine" 3.30 · "hands" 4.66 · "risky" 5.22 · "a person" 6.10 · "fast" 6.82
+      const tl = gsap.timeline({ paused: true });
+      const lay = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -40, rotation: r0 }, { opacity: 1, y: 0, rotation: r1, duration: 0.45, ease: "power3.out" }, t);
+      tl.fromTo("#f03b-stage", { scale: 1 }, { scale: 1.035, duration: 8.54, ease: "none" }, 0);
+      tl.fromTo("#f03b-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0.1);
+      lay("#f03b-a", 1.4, 2, -0.8);
+      lay("#f03b-l1", 3.25, 3, -1.2);
+      lay("#f03b-b", 4.45, -2, 0.9);
+      lay("#f03b-l2", 5.15, -3, 1.1);
+      tl.fromTo("#f03b-mark", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.45, ease: "power2.out" }, 6.1);
+      window.__timelines["f03b"] = tl;
+    })();
+  </script>
+</template>

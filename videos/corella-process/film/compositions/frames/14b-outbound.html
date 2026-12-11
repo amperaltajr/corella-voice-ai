@@ -1,0 +1,50 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f14b-a { left: 150px; top: 215px; font-size: 56px; }
+    .f14b-n { height: 108px; display: flex; flex-direction: column; justify-content: center; }
+    #f14b-h { left: 150px; top: 830px; font-size: 40px; padding: 22px 34px 26px; }
+  </style>
+  <div id="root" data-composition-id="f14b" data-width="1920" data-height="1080" data-duration="16.28">
+    <div id="f14b-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f14b-kick">READY FOR OUTBOUND · DESIGNED, NOT BUILT</div>
+      <div class="strip" id="f14b-a">Outbound calls, if the client wants them.</div>
+      <div class="hand" id="f14b-e1" style="left:200px;top:380px">bill reminders</div>
+      <div class="hand" id="f14b-e2" style="left:560px;top:380px">appointment checks</div>
+      <div class="stamp ink" id="f14b-ready" style="left:1240px;top:390px">PLAN READY</div>
+      <svg class="pen" width="1920" height="1080" viewBox="0 0 1920 1080">
+        <path id="f14b-p1" d="M570 620 C 760 620, 820 534, 1000 534" stroke="#F2EFE6aa" stroke-width="3" stroke-dasharray="10 9"/>
+        <path id="f14b-p2" d="M570 640 C 760 640, 820 714, 1000 714" stroke="#F2EFE6aa" stroke-width="3" stroke-dasharray="10 9"/>
+      </svg>
+      <div class="box f14b-n" id="f14b-r1" style="left:1000px;top:480px;width:420px"><small>A2 · REUSED</small>Identity check</div>
+      <div class="box f14b-n" id="f14b-r2" style="left:1000px;top:660px;width:420px"><small>REUSED</small>Safety rules</div>
+      <div class="box dash f14b-n" id="f14b-s" style="left:150px;top:576px;width:420px"><small>A8 · NEW · DESIGNED</small>One scheduler</div>
+      <div class="strip" id="f14b-h">Calls only in <span class="mark" id="f14b-mark">legal hours</span>, in the customer’s time zone.</div>
+      <div class="foot" id="f14b-foot">SOURCE: DOCS/OUTBOUND-OPTION.MD</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "outbound calls" 1.54 · "bill reminders" 3.22 · "appointment checks" 4.42 · "plan is ready" 5.94
+      // "reuses" 7.54 · "identity check" 8.74 · "safety rules" 9.86 · "adds one scheduler" 11.14 · "only call" 13.14 · "legal hours" 14.18
+      const tl = gsap.timeline({ paused: true });
+      const lay = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -40, rotation: r0 }, { opacity: 1, y: 0, rotation: r1, duration: 0.45, ease: "power3.out" }, t);
+      const note = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, t);
+      tl.fromTo("#f14b-stage", { scale: 1 }, { scale: 1.035, duration: 16.28, ease: "none" }, 0);
+      tl.fromTo("#f14b-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0.05);
+      lay("#f14b-a", 1.35, 2, -0.7);
+      tl.fromTo("#f14b-foot", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 1.8);
+      note("#f14b-e1", 3.15);
+      note("#f14b-e2", 4.35);
+      tl.fromTo("#f14b-ready", { opacity: 0, scale: 1.5, rotation: 2 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.2, ease: "power3.in" }, 5.9);
+      lay("#f14b-r1", 8.6, 3, -0.8);
+      lay("#f14b-r2", 9.75, -3, 0.7);
+      tl.fromTo("#f14b-s", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 11.1);
+      tl.fromTo(["#f14b-p1", "#f14b-p2"], { strokeDashoffset: 120, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.4, stagger: 0.15, ease: "power2.out" }, 11.6);
+      lay("#f14b-h", 13.0, 2, -0.5);
+      tl.fromTo("#f14b-mark", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.45, ease: "power2.out" }, 14.15);
+      window.__timelines["f14b"] = tl;
+    })();
+  </script>
+</template>

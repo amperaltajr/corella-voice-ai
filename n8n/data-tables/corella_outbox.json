@@ -1,0 +1,131 @@
+{
+  "name": "corella_outbox",
+  "id": "HEon1YgZpv8Dw0jd",
+  "columns": [
+    {
+      "name": "idempotency_key",
+      "type": "string"
+    },
+    {
+      "name": "call_id",
+      "type": "string"
+    },
+    {
+      "name": "event_type",
+      "type": "string"
+    },
+    {
+      "name": "payload",
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "type": "string"
+    },
+    {
+      "name": "attempts",
+      "type": "number"
+    }
+  ],
+  "rows": [
+    {
+      "idempotency_key": "TEST-A3-cb:case:callback",
+      "call_id": "TEST-A3-cb",
+      "event_type": "case_requested",
+      "payload": "{\"case_type\":\"callback\",\"details\":{\"note\":\"please ring, my card is [removed]\"},\"callback_window\":\"weekday mornings\",\"account_number\":null,\"caller_id\":\"+61400000000\"}",
+      "status": "pending",
+      "attempts": 0,
+      "id": 1,
+      "createdAt": "2026-12-10T04:06:43.673Z",
+      "updatedAt": "2026-12-10T04:06:43.673Z"
+    },
+    {
+      "idempotency_key": "TEST-A3-mo:case:move_out",
+      "call_id": "TEST-A3-mo",
+      "event_type": "case_requested",
+      "payload": "{\"case_type\":\"move_out\",\"details\":{\"move_date\":\"2027-01-15\"},\"callback_window\":\"\",\"account_number\":\"12345678\",\"caller_id\":null}",
+      "status": "pending",
+      "attempts": 0,
+      "id": 2,
+      "createdAt": "2026-12-10T04:06:45.491Z",
+      "updatedAt": "2026-12-10T04:06:45.491Z"
+    },
+    {
+      "idempotency_key": "TEST-E2E-1:case:billing_query",
+      "call_id": "TEST-E2E-1",
+      "event_type": "case_requested",
+      "payload": "{\"case_type\":\"billing_query\",\"details\":{\"note\":\"end to end test\"},\"callback_window\":\"\",\"account_number\":\"12345678\",\"caller_id\":null}",
+      "status": "pending",
+      "attempts": 0,
+      "id": 3,
+      "createdAt": "2026-12-10T04:20:38.568Z",
+      "updatedAt": "2026-12-10T04:20:38.568Z"
+    },
+    {
+      "idempotency_key": "HTTP-1:case:billing_query",
+      "call_id": "HTTP-1",
+      "event_type": "case_requested",
+      "payload": "{\"case_type\":\"billing_query\",\"details\":{\"note\":\"http test\"},\"callback_window\":\"\",\"account_number\":\"12345678\",\"caller_id\":null}",
+      "status": "pending",
+      "attempts": 0,
+      "id": 4,
+      "createdAt": "2026-12-10T04:35:45.421Z",
+      "updatedAt": "2026-12-10T04:35:45.421Z"
+    },
+    {
+      "idempotency_key": "01a25f06-b6e1-722c-9786-1f092690b591:case:billing_query",
+      "call_id": "01a25f06-b6e1-722c-9786-1f092690b591",
+      "event_type": "case_requested",
+      "payload": "{\"case_type\":\"billing_query\",\"details\":{\"summary\":\"Customer says their bill looks wrong.\"},\"callback_window\":\"\",\"account_number\":\"12345678\",\"caller_id\":null}",
+      "status": "pending",
+      "attempts": 0,
+      "id": 5,
+      "createdAt": "2026-12-10T08:17:56.858Z",
+      "updatedAt": "2026-12-10T08:17:56.858Z"
+    },
+    {
+      "idempotency_key": "01a25f09-abf7-7442-8d59-c63050210f32:case:billing_query",
+      "call_id": "01a25f09-abf7-7442-8d59-c63050210f32",
+      "event_type": "case_requested",
+      "payload": "{\"case_type\":\"billing_query\",\"details\":{\"summary\":\"Billing query about balance looking wrong\"},\"callback_window\":\"\",\"account_number\":\"12345678\",\"caller_id\":null}",
+      "status": "pending",
+      "attempts": 0,
+      "id": 6,
+      "createdAt": "2026-12-10T08:21:15.906Z",
+      "updatedAt": "2026-12-10T08:21:15.906Z"
+    },
+    {
+      "idempotency_key": "01a26297-d115-7118-b38d-93a2096285ee:case:billing_query",
+      "call_id": "01a26297-d115-7118-b38d-93a2096285ee",
+      "event_type": "case_requested",
+      "payload": "{\"case_type\":\"billing_query\",\"details\":{\"summary\":\"The amount on the bill is higher than last month.\"},\"callback_window\":\"\",\"account_number\":\"12345678\",\"caller_id\":null}",
+      "status": "pending",
+      "attempts": 0,
+      "id": 7,
+      "createdAt": "2026-12-11T00:55:38.758Z",
+      "updatedAt": "2026-12-11T00:55:38.758Z"
+    },
+    {
+      "idempotency_key": "01a262a1-a9a1-7bbd-b59b-846bebb04424:case:billing_query",
+      "call_id": "01a262a1-a9a1-7bbd-b59b-846bebb04424",
+      "event_type": "case_requested",
+      "payload": "{\"case_type\":\"billing_query\",\"details\":{\"summary\":\"The amount is higher than last month.\"},\"callback_window\":\"\",\"account_number\":\"12345678\",\"caller_id\":null}",
+      "status": "pending",
+      "attempts": 0,
+      "id": 8,
+      "createdAt": "2026-12-11T01:06:31.218Z",
+      "updatedAt": "2026-12-11T01:06:31.218Z"
+    },
+    {
+      "idempotency_key": "01a262b0-b30b-7000-8f50-c457c8adf84c:case:billing_query",
+      "call_id": "01a262b0-b30b-7000-8f50-c457c8adf84c",
+      "event_type": "case_requested",
+      "payload": "{\"case_type\":\"billing_query\",\"details\":{\"summary\":\"Caller says their bill amount is higher than last month and requests a billing query.\"},\"callback_window\":\"\",\"account_number\":\"12345678\",\"caller_id\":null}",
+      "status": "pending",
+      "attempts": 0,
+      "id": 9,
+      "createdAt": "2026-12-11T01:22:35.910Z",
+      "updatedAt": "2026-12-11T01:22:35.910Z"
+    }
+  ]
+}

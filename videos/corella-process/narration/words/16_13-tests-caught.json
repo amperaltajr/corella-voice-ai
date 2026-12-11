@@ -1,0 +1,152 @@
+[
+  {
+    "id": "w0",
+    "text": "The",
+    "start": 0,
+    "end": 0.24
+  },
+  {
+    "id": "w1",
+    "text": "tests",
+    "start": 0.24,
+    "end": 0.72
+  },
+  {
+    "id": "w2",
+    "text": "caught",
+    "start": 0.72,
+    "end": 1.36
+  },
+  {
+    "id": "w3",
+    "text": "problems",
+    "start": 1.36,
+    "end": 1.76
+  },
+  {
+    "id": "w4",
+    "text": "too.",
+    "start": 1.92,
+    "end": 2.64
+  },
+  {
+    "id": "w5",
+    "text": "It",
+    "start": 2.64,
+    "end": 2.88
+  },
+  {
+    "id": "w6",
+    "text": "once",
+    "start": 2.88,
+    "end": 3.12
+  },
+  {
+    "id": "w7",
+    "text": "treated",
+    "start": 3.12,
+    "end": 3.52
+  },
+  {
+    "id": "w8",
+    "text": "family",
+    "start": 3.52,
+    "end": 3.92
+  },
+  {
+    "id": "w9",
+    "text": "violence",
+    "start": 3.92,
+    "end": 4.4
+  },
+  {
+    "id": "w10",
+    "text": "as",
+    "start": 4.4,
+    "end": 4.56
+  },
+  {
+    "id": "w11",
+    "text": "a",
+    "start": 4.56,
+    "end": 4.72
+  },
+  {
+    "id": "w12",
+    "text": "house",
+    "start": 4.72,
+    "end": 5.12
+  },
+  {
+    "id": "w13",
+    "text": "move,",
+    "start": 5.12,
+    "end": 5.6
+  },
+  {
+    "id": "w14",
+    "text": "and",
+    "start": 5.6,
+    "end": 5.76
+  },
+  {
+    "id": "w15",
+    "text": "it",
+    "start": 5.76,
+    "end": 6
+  },
+  {
+    "id": "w16",
+    "text": "repeated",
+    "start": 6,
+    "end": 6.48
+  },
+  {
+    "id": "w17",
+    "text": "itself.",
+    "start": 6.48,
+    "end": 7.36
+  },
+  {
+    "id": "w18",
+    "text": "Each",
+    "start": 7.36,
+    "end": 7.68
+  },
+  {
+    "id": "w19",
+    "text": "one",
+    "start": 7.68,
+    "end": 7.92
+  },
+  {
+    "id": "w20",
+    "text": "was",
+    "start": 7.92,
+    "end": 8.16
+  },
+  {
+    "id": "w21",
+    "text": "fixed,",
+    "start": 8.16,
+    "end": 8.72
+  },
+  {
+    "id": "w22",
+    "text": "then",
+    "start": 8.72,
+    "end": 9.04
+  },
+  {
+    "id": "w23",
+    "text": "tested",
+    "start": 9.04,
+    "end": 9.6
+  },
+  {
+    "id": "w24",
+    "text": "again.",
+    "start": 9.6,
+    "end": 10
+  }
+]

@@ -1,0 +1,35 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f03d-a { left: 150px; top: 220px; font-size: 80px; }
+    #f03d-b { left: 230px; top: 430px; font-size: 60px; }
+  </style>
+  <div id="root" data-composition-id="f03d" data-width="1920" data-height="1080" data-duration="12.12">
+    <div id="f03d-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f03d-kick">CASE BRIEF · 4 / 4 · WHERE IT STANDS</div>
+      <div class="strip" id="f03d-a"><span class="mark" id="f03d-mark">Six recorded test calls passed.</span></div>
+      <div class="strip" id="f03d-b">It isn’t taking real calls yet.</div>
+      <div class="stamp" id="f03d-s1" style="left:1300px;top:450px">NOT LIVE</div>
+      <div class="stamp ink" id="f03d-s2" style="left:230px;top:680px">NAME CHANGED</div>
+      <div class="stamp ink" id="f03d-s3" style="left:650px;top:680px">EVERY ACCOUNT IS MOCK DATA</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "Six" 1.70 · "passed" 3.38 · "It isn't" 4.26 · "yet" 5.94 · "name" 6.90 · "changed" 7.62 · "every account" 8.74 · "mock data" 10.02
+      const tl = gsap.timeline({ paused: true });
+      const lay = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -40, rotation: r0 }, { opacity: 1, y: 0, rotation: r1, duration: 0.45, ease: "power3.out" }, t);
+      const hit = (s, t, r) => tl.fromTo(s, { opacity: 0, scale: 1.5, rotation: r + 4 }, { opacity: 1, scale: 1, rotation: r, duration: 0.2, ease: "power3.in" }, t);
+      tl.fromTo("#f03d-stage", { scale: 1 }, { scale: 1.035, duration: 12.12, ease: "none" }, 0);
+      tl.fromTo("#f03d-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0.1);
+      lay("#f03d-a", 1.25, 2, -0.8);
+      tl.fromTo("#f03d-mark", { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: 0.6, ease: "power2.out" }, 1.7);
+      lay("#f03d-b", 4.05, -2, 0.7);
+      hit("#f03d-s1", 5.85, -6);
+      hit("#f03d-s2", 7.55, -2);
+      hit("#f03d-s3", 9.95, 1.5);
+      window.__timelines["f03d"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,55 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f03a-a { left: 150px; top: 215px; font-size: 60px; }
+    .f03a-r { width: 520px; height: 96px; display: flex; flex-direction: column; justify-content: center; }
+    .f03a-u { width: 620px; font-size: 34px; }
+  </style>
+  <div id="root" data-composition-id="f03a" data-width="1920" data-height="1080" data-duration="13.21">
+    <div id="f03a-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f03a-kick">CASE BRIEF · 1 / 4 · THE PROBLEM</div>
+      <div class="strip" id="f03a-a">A contact centre for an Australian energy retailer.</div>
+
+      <!-- many routine calls: a stack -->
+      <div id="f03a-pile" data-layout-allow-overlap>
+      <div class="box f03a-r" id="f03a-r1" style="left:150px;top:450px"><small>ROUTINE</small>call</div>
+      <div class="box f03a-r" id="f03a-r2" style="left:166px;top:478px"><small>ROUTINE</small>call</div>
+      <div class="box f03a-r" id="f03a-r3" style="left:182px;top:506px"><small>ROUTINE</small>call</div>
+      <div class="box f03a-r" id="f03a-r4" style="left:198px;top:534px"><small>ROUTINE</small>call</div>
+      <div class="box f03a-r" id="f03a-r5" style="left:214px;top:562px"><small>ROUTINE</small>Balance</div>
+      <div class="box f03a-r" id="f03a-r6" style="left:230px;top:590px"><small>ROUTINE</small>Bill</div>
+      </div>
+      <div class="hand" id="f03a-most" style="left:170px;top:745px">most calls</div>
+
+      <!-- a few urgent ones -->
+      <div class="hand" id="f03a-few" style="left:1030px;top:440px">a few</div>
+      <div class="box f03a-u" id="f03a-u1" style="left:1030px;top:520px">Gas smell<span class="tag red">URGENT</span></div>
+      <div class="box f03a-u" id="f03a-u2" style="left:1060px;top:660px">Caller at risk<span class="tag red">URGENT</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "retailer" 4.02 · "routine" 6.02 · "balances" 6.82 · "bills" 7.54 · "urgent" 8.98 · "gas smell" 9.86 · "caller at risk" 10.98
+      const tl = gsap.timeline({ paused: true });
+      const lay = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -40, rotation: r0 }, { opacity: 1, y: 0, rotation: r1, duration: 0.45, ease: "power3.out" }, t);
+
+      tl.fromTo("#f03a-stage", { scale: 1 }, { scale: 1.035, duration: 13.2, ease: "none" }, 0);
+      tl.fromTo("#f03a-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0.1);
+      lay("#f03a-a", 0.75, 2, -0.8);
+
+      // routine calls pile up from "routine"; the last two are named as they are spoken
+      ["#f03a-r1", "#f03a-r2", "#f03a-r3", "#f03a-r4"].forEach((s, i) => lay(s, 5.9 + i * 0.12, 3, [-1.5, 0.8, -0.6, 1.1][i]));
+      lay("#f03a-r5", 6.75, 3, -1);
+      lay("#f03a-r6", 7.45, 3, 0.6);
+      tl.fromTo("#f03a-most", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 6.2);
+
+      // a few urgent ones
+      tl.fromTo("#f03a-few", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, 8.5);
+      lay("#f03a-u1", 9.75, -3, -1.2);
+      lay("#f03a-u2", 10.9, 3, 1);
+
+      window.__timelines["f03a"] = tl;
+    })();
+  </script>
+</template>

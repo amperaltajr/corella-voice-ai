@@ -1,0 +1,55 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    #f07-pan { position: absolute; left: 150px; top: 240px; width: 2128px; height: 546px; }
+    #f07-shot { left: 0; top: 0; }
+    #f07-shot img { width: 2100px; }
+    #f07-shot .tape { left: 990px; }
+    #f07-marks { position: absolute; left: 0; top: 0; }
+    .f07-chip { top: 830px; }
+  </style>
+  <div id="root" data-composition-id="f07" data-width="1920" data-height="1080" data-duration="11.5">
+    <div id="f07-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f07-kick">A2 · CUSTOMER LOOKUP · N8N</div>
+      <div id="f07-pan" data-layout-allow-overflow>
+        <div class="shot" id="f07-shot"><i class="tape"></i><img src="assets/shots/a2-lock-id.png" alt=""><span class="src">N8N · A2 CUSTOMER LOOKUP · MOCK RECORDS</span></div>
+        <svg id="f07-marks" class="pen" width="2128" height="546" viewBox="0 0 2128 546">
+          <rect id="f07-b1" x="1648" y="258" width="222" height="222" rx="6" stroke="#FF5A4E" stroke-width="4" stroke-dasharray="12 9"/>
+          <rect id="f07-b2" x="552" y="258" width="222" height="222" rx="6" stroke="#FF5A4E" stroke-width="4" stroke-dasharray="12 9"/>
+        </svg>
+      </div>
+      <div class="box f07-chip" id="f07-c1" style="left:150px">account number</div>
+      <div class="box f07-chip" id="f07-c2" style="left:460px">postcode</div>
+      <div class="box f07-chip" id="f07-c3" style="left:720px">date of birth</div>
+      <div class="hand" id="f07-l1" style="left:170px;top:840px">3 wrong tries → the call locks</div>
+      <div class="hand" id="f07-l2" style="left:930px;top:840px">5 in a day → the account locks</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "account number" 1.54 · "postcode" 2.66 · "date of birth" 3.86 · "Three wrong tries" 5.14 · "lock the call" 6.66 · "Five in a day" 8.10 · "lock the account" 9.38
+      const tl = gsap.timeline({ paused: true });
+      const lay = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -40, rotation: r0 }, { opacity: 1, y: 0, rotation: r1, duration: 0.45, ease: "power3.out" }, t);
+      const ring = (s, t) => tl.fromTo(s, { opacity: 0, scale: 1.12, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, t);
+      const note = (s, t) => tl.fromTo(s, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, t);
+      tl.fromTo("#f07-stage", { scale: 1 }, { scale: 1.035, duration: 11.5, ease: "none" }, 0);
+      tl.fromTo("#f07-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0.05);
+
+      // phase 1: the identity check, then the three details as they are named
+      lay("#f07-shot", 0.3, 1.5, -0.6);
+      ring("#f07-b1", 1.3);
+      lay("#f07-c1", 1.45, 3, -1);
+      lay("#f07-c2", 2.6, -3, 0.8);
+      lay("#f07-c3", 3.8, 3, -0.6);
+
+      // phase 2: glide back to the lockout as "three wrong tries" starts
+      tl.fromTo(["#f07-c1", "#f07-c2", "#f07-c3", "#f07-b1"], { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power1.in" }, 4.75);
+      tl.fromTo("#f07-pan", { x: -880 }, { x: 0, duration: 0.9, ease: "power2.inOut" }, 4.8);
+      ring("#f07-b2", 5.8);
+      note("#f07-l1", 6.6);
+      note("#f07-l2", 9.3);
+      window.__timelines["f07"] = tl;
+    })();
+  </script>
+</template>

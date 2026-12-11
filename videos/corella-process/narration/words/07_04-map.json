@@ -1,0 +1,230 @@
+[
+  {
+    "id": "w0",
+    "text": "First,",
+    "start": 0,
+    "end": 0.56
+  },
+  {
+    "id": "w1",
+    "text": "the",
+    "start": 0.56,
+    "end": 0.8
+  },
+  {
+    "id": "w2",
+    "text": "map.",
+    "start": 0.8,
+    "end": 1.6
+  },
+  {
+    "id": "w3",
+    "text": "A",
+    "start": 1.6,
+    "end": 1.84
+  },
+  {
+    "id": "w4",
+    "text": "call",
+    "start": 1.84,
+    "end": 2.24
+  },
+  {
+    "id": "w5",
+    "text": "comes",
+    "start": 2.24,
+    "end": 2.64
+  },
+  {
+    "id": "w6",
+    "text": "in.",
+    "start": 2.64,
+    "end": 3.2
+  },
+  {
+    "id": "w7",
+    "text": "The",
+    "start": 3.2,
+    "end": 3.52
+  },
+  {
+    "id": "w8",
+    "text": "AI",
+    "start": 3.52,
+    "end": 4.08
+  },
+  {
+    "id": "w9",
+    "text": "says",
+    "start": 4.08,
+    "end": 4.56
+  },
+  {
+    "id": "w10",
+    "text": "it's",
+    "start": 4.56,
+    "end": 4.96
+  },
+  {
+    "id": "w11",
+    "text": "an",
+    "start": 4.96,
+    "end": 5.12
+  },
+  {
+    "id": "w12",
+    "text": "AI",
+    "start": 5.12,
+    "end": 5.76
+  },
+  {
+    "id": "w13",
+    "text": "and",
+    "start": 5.84,
+    "end": 6.08
+  },
+  {
+    "id": "w14",
+    "text": "that",
+    "start": 6.08,
+    "end": 6.24
+  },
+  {
+    "id": "w15",
+    "text": "the",
+    "start": 6.24,
+    "end": 6.4
+  },
+  {
+    "id": "w16",
+    "text": "call",
+    "start": 6.4,
+    "end": 6.72
+  },
+  {
+    "id": "w17",
+    "text": "is",
+    "start": 6.72,
+    "end": 6.96
+  },
+  {
+    "id": "w18",
+    "text": "recorded.",
+    "start": 6.96,
+    "end": 8.08
+  },
+  {
+    "id": "w19",
+    "text": "Account",
+    "start": 8.08,
+    "end": 8.72
+  },
+  {
+    "id": "w20",
+    "text": "questions",
+    "start": 8.72,
+    "end": 9.2
+  },
+  {
+    "id": "w21",
+    "text": "get",
+    "start": 9.2,
+    "end": 9.44
+  },
+  {
+    "id": "w22",
+    "text": "an",
+    "start": 9.44,
+    "end": 9.6
+  },
+  {
+    "id": "w23",
+    "text": "identity",
+    "start": 9.6,
+    "end": 10.16
+  },
+  {
+    "id": "w24",
+    "text": "check",
+    "start": 10.16,
+    "end": 10.64
+  },
+  {
+    "id": "w25",
+    "text": "first.",
+    "start": 10.64,
+    "end": 11.04
+  },
+  {
+    "id": "w26",
+    "text": "Requests",
+    "start": 11.28,
+    "end": 12.08
+  },
+  {
+    "id": "w27",
+    "text": "get",
+    "start": 12.08,
+    "end": 12.4
+  },
+  {
+    "id": "w28",
+    "text": "a",
+    "start": 12.4,
+    "end": 12.56
+  },
+  {
+    "id": "w29",
+    "text": "reference",
+    "start": 12.56,
+    "end": 13.12
+  },
+  {
+    "id": "w30",
+    "text": "number.",
+    "start": 13.12,
+    "end": 13.76
+  },
+  {
+    "id": "w31",
+    "text": "Anything",
+    "start": 13.76,
+    "end": 14.24
+  },
+  {
+    "id": "w32",
+    "text": "risky",
+    "start": 14.24,
+    "end": 14.8
+  },
+  {
+    "id": "w33",
+    "text": "goes",
+    "start": 14.8,
+    "end": 15.04
+  },
+  {
+    "id": "w34",
+    "text": "straight",
+    "start": 15.04,
+    "end": 15.36
+  },
+  {
+    "id": "w35",
+    "text": "to",
+    "start": 15.36,
+    "end": 15.52
+  },
+  {
+    "id": "w36",
+    "text": "a",
+    "start": 15.52,
+    "end": 15.68
+  },
+  {
+    "id": "w37",
+    "text": "person.",
+    "start": 15.68,
+    "end": 16
+  }
+]

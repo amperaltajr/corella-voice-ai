@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "corella-call-router",
+  "main": "src/index.ts",
+  // Newest date the installed workerd (1.20261207) supports. Raise it when Wrangler is updated.
+  "compatibility_date": "2026-12-07",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Old versions must not stay reachable on their own URLs.
+  "preview_urls": false,
+  // TODO before go-live: add a custom domain under "routes", then set "workers_dev": false.
+  // Doing it earlier would leave the Worker with no address at all.
+
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 }
+  },
+
+  // Router mode (primary | backup1 | human). Eventually consistent, which is fine for a mode switch.
+  "kv_namespaces": [{ "binding": "ROUTER_KV", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }],
+
+  // Per-call flags (handoff, finished). Needs strong consistency: the AI vendor sets it and Twilio reads it
+  // seconds later, possibly from a different Cloudflare location. KV could miss it; a Durable Object cannot.
+  "durable_objects": {
+    "bindings": [{ "name": "CALL_STATE", "class_name": "CallState" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CallState"] }],
+
+  // Non-secret settings. Replace the placeholders before deploying.
+  // Secrets are set with `wrangler secret put`: TWILIO_AUTH_TOKEN, HANDOFF_SECRET, and one admin
+  // secret per actor, each different: ADMIN_SECRET_MANUAL, ADMIN_SECRET_WATCHDOG, ADMIN_SECRET_OPS.
+  // SIP URIs: if the vendor supports it, end with ;transport=tls;secure=true so calls are encrypted.
+  "vars": {
+    "PRIMARY_SIP_URI": "REPLACE_WITH_PRIMARY_SIP_URI",
+    "BACKUP_SIP_URI": "REPLACE_WITH_BACKUP_SIP_URI",
+    "CONTACT_CENTRE_NUMBER": "REPLACE_WITH_CONTACT_CENTRE_NUMBER",
+    "VOICEMAIL_CALLBACK_URL": "https://hooks.example.invalid/events/voicemail",
+    "AI_DIAL_TIMEOUT_SECONDS": "8"
+  }
+}

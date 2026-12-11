@@ -1,0 +1,15 @@
+# Secrets
+.dev.vars
+.env
+.env.*
+!*.example
+
+# Dependencies and local tool state
+node_modules/
+.wrangler/
+
+# Generated video tool output
+.hyperframes/
+.thumbnails/
+renders/
+check.json

@@ -1,0 +1,41 @@
+<template>
+  <link rel="stylesheet" href="assets/paper.css">
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; color: #F2EFE6; }
+    .f03c-card { position: absolute; width: 420px; height: 250px; background: #F2EFE6; color: #16161A; padding: 26px 28px; box-shadow: 0 22px 44px #000b; }
+    .f03c-card small { display: block; font-family: 'JB'; font-size: 18px; letter-spacing: .16em; color: #16161Acc; }
+    .f03c-card b { display: block; font-family: 'Newsreader'; font-weight: 400; font-size: 76px; letter-spacing: -.02em; margin: 10px 0 8px; }
+    .f03c-card span { font-family: 'Grotesk'; font-size: 28px; }
+    .f03c-card .tape { left: 135px; }
+  </style>
+  <div id="root" data-composition-id="f03c" data-width="1920" data-height="1080" data-duration="7.62">
+    <div id="f03c-stage" class="stage" data-layout-allow-overflow>
+      <div class="kick" id="f03c-kick">CASE BRIEF · 3 / 4 · THE TOOLS</div>
+      <div class="f03c-card" id="f03c-c1" style="left:150px;top:250px"><i class="tape"></i><small>THE PHONE LINE</small><b>Twilio</b><span>Takes the call.</span></div>
+      <div class="f03c-card" id="f03c-c2" style="left:700px;top:390px"><i class="tape"></i><small>THE VOICE</small><b>Vapi</b><span>Listens and talks.</span></div>
+      <div class="f03c-card" id="f03c-c3" style="left:1250px;top:530px"><i class="tape"></i><small>THE ACTIONS</small><b>n8n</b><span>Checks and logs.</span></div>
+      <svg class="pen" width="1920" height="1080" viewBox="0 0 1920 1080">
+        <path id="f03c-p1" d="M590 420 C 640 430, 660 470, 690 500" stroke="#FF5A4E" stroke-width="3" stroke-dasharray="10 9"/>
+        <path id="f03c-p2" d="M1140 560 C 1190 570, 1210 610, 1240 640" stroke="#FF5A4E" stroke-width="3" stroke-dasharray="10 9"/>
+      </svg>
+      <div class="hand" id="f03c-note" style="left:300px;top:780px">one job each</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // voice at +0.5 · "Twilio" 0.50 · "Vapi" 2.10 · "n eight n" 3.94 · "actions" 5.78
+      const tl = gsap.timeline({ paused: true });
+      const lay = (s, t, r0, r1) => tl.fromTo(s, { opacity: 0, y: -40, rotation: r0 }, { opacity: 1, y: 0, rotation: r1, duration: 0.45, ease: "power3.out" }, t);
+      const dash = (s, t) => tl.fromTo(s, { strokeDashoffset: 90, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, t);
+      tl.fromTo("#f03c-stage", { scale: 1 }, { scale: 1.035, duration: 7.62, ease: "none" }, 0);
+      tl.fromTo("#f03c-kick", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.4, ease: "power2.out" }, 0.05);
+      lay("#f03c-c1", 0.4, 3, -1.4);
+      dash("#f03c-p1", 1.75);
+      lay("#f03c-c2", 1.95, -3, 0.8);
+      dash("#f03c-p2", 3.6);
+      lay("#f03c-c3", 3.8, 3, -0.6);
+      tl.fromTo("#f03c-note", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 5.9);
+      window.__timelines["f03c"] = tl;
+    })();
+  </script>
+</template>

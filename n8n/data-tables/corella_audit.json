@@ -1,0 +1,18 @@
+{
+  "name": "corella_audit",
+  "id": "LEIP4u3H12Acs5h4",
+  "columns": [
+    {
+      "name": "call_id",
+      "type": "string"
+    },
+    {
+      "name": "event_key",
+      "type": "string"
+    },
+    {
+      "name": "result",
+      "type": "string"
+    }
+  ]
+}

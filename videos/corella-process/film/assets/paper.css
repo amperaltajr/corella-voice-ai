@@ -1,0 +1,68 @@
+/* Shared look for every scene: the dark desk, cut paper, highlighter, red pen (SPEC.md LOOK). */
+@font-face { font-family: 'Newsreader'; font-weight: 400; font-display: block; src: url('fonts/Newsreader-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-weight: 600; font-display: block; src: url('fonts/Newsreader-normal-600.woff2') format('woff2'); }
+@font-face { font-family: 'Newsreader'; font-weight: 500; font-style: italic; font-display: block; src: url('fonts/Newsreader-italic-500.woff2') format('woff2'); }
+@font-face { font-family: 'JB'; font-weight: 400; font-display: block; src: url('fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JB'; font-weight: 700; font-display: block; src: url('fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Grotesk'; font-weight: 400; font-display: block; src: url('fonts/space-grotesk-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Grotesk'; font-weight: 700; font-display: block; src: url('fonts/space-grotesk-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument'; font-style: italic; font-display: block; src: url('fonts/instrument-serif-latin-400-italic.woff2') format('woff2'); }
+
+.stage { position: absolute; inset: 0; transform-origin: 45% 50%; }
+.kick { position: absolute; left: 150px; top: 150px; font-family: 'JB'; font-size: 20px; letter-spacing: .18em; color: #FFD400; white-space: nowrap; }
+.strip {
+  position: absolute; background: #F2EFE6; color: #16161A; font-family: 'Newsreader'; font-weight: 400;
+  letter-spacing: -.02em; line-height: 1.12; padding: 30px 44px 36px; box-shadow: 0 20px 40px #0009; white-space: nowrap;
+}
+.mark {
+  padding: 0 6px; margin: 0 -4px;
+  background-image: linear-gradient(104deg, #FFD40000 0.9%, #FFD400 2.4%, #FFD400cc 5.8%, #FFD400 93%, #FFD40070 96%, #FFD40000 98%);
+  background-repeat: no-repeat; background-position: 0 0; background-size: 0% 100%;
+}
+.struck { position: relative; display: inline-block; }
+.strike { position: absolute; left: -6px; right: -6px; top: 54%; height: 7px; background: #FF5A4E; border-radius: 4px; transform-origin: 0 50%; }
+.hand { position: absolute; font-family: 'Instrument'; font-style: italic; font-size: 44px; color: #FF5A4E; white-space: nowrap; }
+.stamp {
+  position: absolute; font-family: 'JB'; font-weight: 700; font-size: 30px; letter-spacing: .14em; white-space: nowrap;
+  color: #FF5A4E; border: 4px solid #FF5A4E; padding: 10px 20px;
+}
+.stamp.ink { color: #F2EFE6; border-color: #F2EFE6aa; font-weight: 400; }
+.box {
+  position: absolute; background: #F2EFE6; color: #16161A; font-family: 'JB'; font-size: 26px; letter-spacing: .02em;
+  padding: 20px 26px; box-shadow: 0 16px 32px #0009; white-space: nowrap;
+}
+.box small { display: block; font-size: 17px; letter-spacing: .16em; color: #16161Acc; margin-bottom: 8px; }
+.box.dash { background: transparent; color: #F2EFE6; border: 3px dashed #F2EFE6aa; box-shadow: none; }
+.box.dash small { color: #F2EFE6cc; }
+.box.red { background: #FF5A4E; color: #16161A; }
+.box.red small { color: #16161A; }
+.tag { display: inline-block; font-family: 'JB'; font-size: 17px; letter-spacing: .12em; background: #FFD400; color: #16161A; padding: 3px 10px; margin-left: 14px; vertical-align: middle; }
+.tag.red { background: #FF5A4E; color: #fff; }
+.shot { position: absolute; background: #F2EFE6; padding: 14px 14px 44px; box-shadow: 0 24px 48px #000b; }
+.shot img { display: block; }
+.shot .src { position: absolute; left: 16px; bottom: 12px; font-family: 'JB'; font-size: 15px; letter-spacing: .12em; color: #16161Aaa; white-space: nowrap; }
+.tape { position: absolute; width: 150px; height: 38px; background: #E9E4D2; opacity: .67; top: -18px; }
+.body { font-family: 'Grotesk'; font-size: 30px; line-height: 1.4; }
+.bar { display: inline-block; height: .78em; background: #16161A; vertical-align: -0.06em; transform-origin: 0 50%; }
+.pen { position: absolute; left: 0; top: 0; overflow: visible; }
+.pen path, .pen ellipse, .pen rect { fill: none; stroke-linecap: round; }
+
+/* call scenes: the recorded clip plays under this bar */
+.callbar { position: absolute; left: 150px; width: 900px; font-family: 'JB'; font-size: 20px; letter-spacing: .14em; color: #F2EFE6; white-space: nowrap; }
+.callbar .trk { position: relative; height: 6px; margin-top: 14px; background: #F2EFE633; }
+.callbar .fill { position: absolute; inset: 0; background: #FFD400; transform-origin: 0 50%; }
+.callbar.quiet { color: #F2EFE6cc; }
+.callbar.quiet .fill { background: #F2EFE6aa; }
+/* footnote: how something was tested, or where it comes from */
+.foot { position: absolute; left: 150px; bottom: 64px; font-family: 'JB'; font-size: 18px; letter-spacing: .12em; color: #F2EFE6b3; white-space: nowrap; }
+
+/* call phase: what Ava and the caller say, one line at a time, beside the screen recording */
+.caps { position: absolute; inset: 0; }
+.cap { position: absolute; left: 150px; top: 290px; width: 1180px; background: #F2EFE6; color: #16161A; font-family: 'Newsreader'; font-size: 52px; line-height: 1.18; letter-spacing: -.015em; padding: 24px 40px 32px; box-shadow: 0 20px 40px #0009; }
+.cap small { display: block; font-family: 'JB'; font-size: 18px; letter-spacing: .18em; color: #16161Acc; margin-bottom: 10px; font-style: normal; }
+.cap.caller { left: 290px; width: 1040px; font-style: italic; font-weight: 500; background: #E4DFD2; }
+.callvid { position: absolute; left: 1480px; top: 110px; background: #F2EFE6; padding: 12px 12px 40px; box-shadow: 0 24px 48px #000b; }
+.callvid video { display: block; width: 255px; height: 760px; object-fit: cover; }
+.callvid .src { position: absolute; left: 14px; bottom: 11px; font-family: 'JB'; font-size: 15px; letter-spacing: .12em; color: #16161Aaa; white-space: nowrap; }
+.callvid .tape { left: 64px; }
+.cutnote { position: absolute; font-family: 'JB'; font-size: 18px; letter-spacing: .14em; color: #FFD400; white-space: nowrap; }

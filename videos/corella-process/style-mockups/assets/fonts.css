@@ -1,0 +1,13 @@
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader-normal-400.woff2);font-weight:400}
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader-normal-600.woff2);font-weight:600}
+@font-face{font-family:Newsreader;src:url(fonts/Newsreader-italic-500.woff2);font-weight:500;font-style:italic}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-normal-400.woff2);font-weight:400}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexMono-normal-600.woff2);font-weight:600}
+@font-face{font-family:Grotesk;src:url(fonts/space-grotesk-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Grotesk;src:url(fonts/space-grotesk-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:JB;src:url(fonts/jetbrains-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:JB;src:url(fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Instrument;src:url(fonts/instrument-serif-latin-400-normal.woff2)}
+@font-face{font-family:Instrument;src:url(fonts/instrument-serif-latin-400-italic.woff2);font-style:italic}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden}

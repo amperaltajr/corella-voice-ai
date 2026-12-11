@@ -1,0 +1,28 @@
+<template>
+  <style>
+    @font-face { font-family: 'JB'; font-weight: 400; font-display: block; src: url('assets/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+    #root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    #desk-ground { position: absolute; inset: 0; background: #16161A; }
+    #desk-grain {
+      position: absolute; inset: -60px; opacity: .18; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+    }
+    #desk-vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 50%, transparent 40%, #000a 100%); }
+    #desk-tag { position: absolute; right: 100px; bottom: 64px; font-family: 'JB'; font-size: 18px; letter-spacing: .14em; color: #F2EFE6b3; }
+  </style>
+  <div id="root" data-composition-id="desk" data-width="1920" data-height="1080">
+    <div id="desk-ground"></div>
+    <div id="desk-grain"></div>
+    <div id="desk-vig"></div>
+    <div id="desk-tag">NAME CHANGED · MOCK DATA</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const dur = 600; // longer than the film; the host slot cuts it
+      // grain boils at 12 fps: jump the noise tile to a new offset each step
+      tl.fromTo("#desk-grain", { x: 0, y: 0 }, { x: 47, y: -31, duration: dur, ease: "steps(" + (dur * 12) + ")" }, 0);
+      window.__timelines["desk"] = tl;
+    })();
+  </script>
+</template>
